@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>저장 완료</title>
+</head>
+<body>
+    <h1>블로그 제목 저장 완료</h1>
+
+    <p>
+        저장한 제목:
+        <strong th:text="${blog.title}">제목</strong>
+    </p>
+
+    <p>
+        저장 시각:
+        <span th:text="${#temporals.format(blog.savedDate, 'yyyy-MM-dd HH:mm:ss')}">
+            저장 시각
+        </span>
+    </p>
+
+    <a th:href="@{/blog/latest}">최신 제목 조회하기</a>
+</body>
+</html>
