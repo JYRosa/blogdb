@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('최근 제목', 'blog')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="page-shell result-page">
+    <p class="eyebrow">BLOG RECORDS</p>
+    <h1>최근 블로그 제목</h1>
+    <p class="page-copy">저장된 제목을 확인하는 작업 영역입니다.</p>
+
+    <div class="result-grid">
+        <aside class="result-menu">
+            <h2>블로그 메뉴</h2>
+            <a th:href="@{/}">홈 대시보드</a>
+            <a th:href="@{/blog/latest}">최근 제목</a>
+            <a th:href="@{/admin}">관리자 페이지</a>
+        </aside>
+
+        <section class="result-card">
+            <h2>가장 최근 기록</h2>
+            <div th:if="${blog != null}" class="result-value">
+                <strong th:text="${blog.title}">제목</strong>
+                <span th:text="${#temporals.format(blog.savedDate, 'yyyy-MM-dd HH:mm:ss')}">저장 시각</span>
+            </div>
+            <p th:if="${blog == null}" class="empty-result">아직 저장된 블로그 제목이 없습니다.</p>
+
+            <div class="result-actions">
+                <a class="button button-primary" th:href="@{/blog(title='새로운 기록')}">예시 제목 저장</a>
+                <a class="button button-outline" th:href="@{/}">홈으로 이동</a>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

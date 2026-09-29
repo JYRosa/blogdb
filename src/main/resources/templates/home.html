@@ -1,5 +1,57 @@
 <!DOCTYPE html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>느린 기록</title><link rel="stylesheet" th:href="@{/css/style.css(v=3)}" href="/css/style.css?v=3"></head><body>
-<header class="app-header"><div class="app-header-inner"><a class="brand-wrap" href="/"><span class="menu-mark"><span></span><span></span><span></span></span><span class="brand">느린 기록<small>Blog workspace</small></span></a><nav class="top-nav"><a href="/blog/latest">최신 글</a><a class="header-login" href="/admin/login">관리자 로그인</a></nav></div></header>
-<main class="page-shell"><section class="home-hero"><div><p class="eyebrow">MY BLOG DASHBOARD</p><h1>오늘의 기록을 한 곳에서 관리하세요.</h1><p class="page-copy">새로운 이야기와 블로그 정보를 차분하게 정리하는 개인 작업 공간입니다.</p></div></section><div class="home-dashboard"><aside><h2 class="home-side-title">블로그 현황</h2><div class="side-info"><p>느린 기록은 일상과 생각을 담아두는 개인 블로그입니다.</p><dl><div><dt>블로그 상태</dt><dd>운영 중</dd></div><div><dt>관리 영역</dt><dd>준비됨</dd></div><div><dt>최신 글</dt><dd>확인하기</dd></div></dl></div></aside><section><div class="workspace-title"><h2>기록 관리</h2><p>저장된 글을 확인하거나 새 글을 추가할 수 있습니다.</p></div><div class="action-grid"><a class="action-tile action-tile-teal" href="/blog/latest"><h2>최신 글 조회</h2><p>가장 최근에 저장한 글을 확인합니다.</p></a><a class="action-tile action-tile-orange" href="/blog?title=새로운 기록"><h2>새 글 작성</h2><p>예시 글을 작성합니다.</p></a></div><section class="records-panel"><div class="panel-heading"><h2>최근 기록</h2><a href="/blog/latest">전체 보기</a></div><div class="record-empty">아직 표시할 기록이 없습니다.</div></section></section></div></main>
-</body></html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(null, 'home')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="page-shell">
+    <section class="home-hero">
+        <div>
+            <p class="eyebrow">MY BLOG DASHBOARD</p>
+            <h1>오늘의 기록을 한 곳에서 관리하세요.</h1>
+            <p class="page-copy">새로운 이야기와 블로그 정보를 차분하게 정리하는 개인 작업 공간입니다.</p>
+        </div>
+    </section>
+
+    <div class="home-dashboard">
+        <aside>
+            <h2 class="home-side-title">블로그 현황</h2>
+            <div class="side-info">
+                <p>느린 기록은 일상과 생각을 담아두는 개인 블로그입니다.</p>
+                <dl>
+                    <div><dt>블로그 상태</dt><dd>운영 중</dd></div>
+                    <div><dt>관리 영역</dt><dd>준비됨</dd></div>
+                    <div><dt>최신 글</dt><dd>확인하기</dd></div>
+                </dl>
+            </div>
+        </aside>
+
+        <section>
+            <div class="workspace-title">
+                <h2>기록 관리</h2>
+                <p>저장된 글을 확인하거나 새 글을 추가할 수 있습니다.</p>
+            </div>
+
+            <div class="action-grid">
+                <a class="action-tile action-tile-teal" th:href="@{/blog/latest}">
+                    <h2>최신 글 조회</h2>
+                    <p>가장 최근에 저장한 글을 확인합니다.</p>
+                </a>
+                <a class="action-tile action-tile-orange" th:href="@{/blog(title='새로운 기록')}">
+                    <h2>새 글 작성</h2>
+                    <p>예시 글을 작성합니다.</p>
+                </a>
+            </div>
+
+            <section class="records-panel">
+                <div class="panel-heading">
+                    <h2>최근 기록</h2>
+                    <a th:href="@{/blog/latest}">전체 보기</a>
+                </div>
+                <div class="record-empty">아직 표시할 기록이 없습니다.</div>
+            </section>
+        </section>
+    </div>
+</main>
+</body>
+</html>

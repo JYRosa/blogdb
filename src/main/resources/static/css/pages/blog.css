@@ -1,0 +1,82 @@
+/* 블로그 결과 화면 (templates/blog/latest.html, templates/blog/saved.html) */
+
+.result-page {
+    padding-top: 44px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 28px;
+    margin-top: 28px;
+}
+
+/* ---------- Side menu ---------- */
+.result-menu {
+    padding: 22px;
+    background: var(--navy);
+    color: #fff;
+}
+
+.result-menu h2 {
+    font-size: 17px;
+}
+
+.result-menu a {
+    display: block;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, .18);
+    color: #d5e2eb;
+    font-size: 14px;
+}
+
+/* ---------- Result card ---------- */
+.result-card {
+    padding: 32px;
+    border-top: 3px solid var(--blue);
+    background: var(--white);
+}
+
+.result-card h2 {
+    margin-bottom: 22px;
+}
+
+.result-value {
+    padding: 20px;
+    background: #f7f9fa;
+}
+
+.result-value strong {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 22px;
+}
+
+.result-value span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.empty-result {
+    margin: 0;
+    color: var(--muted);
+}
+
+.result-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 460px) {
+    .result-actions {
+        flex-direction: column;
+    }
+}

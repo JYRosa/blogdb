@@ -1,24 +1,19 @@
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>관리자 페이지 | 느린 기록</title>
-    <link rel="stylesheet" th:href="@{/css/style.css(v=3)}" href="/css/style.css?v=3">
-</head>
+<head th:replace="~{fragments/head :: head('관리자 페이지', 'admin-dashboard')}"></head>
 <body>
 <main class="admin-layout">
     <aside class="admin-sidebar">
-        <a class="admin-brand" href="/">느린 기록 <span>관리</span></a>
+        <a class="admin-brand" th:href="@{/}">느린 기록 <span>관리</span></a>
 
         <nav class="admin-menu" aria-label="관리자 메뉴">
             <p class="menu-label">관리 메뉴</p>
-            <a class="menu-item is-active" href="/admin">대시보드</a>
+            <a class="menu-item is-active" th:href="@{/admin}">대시보드</a>
             <a class="menu-item" href="#blog-management">블로그 관리</a>
             <a class="menu-item" href="#title-settings">블로그 타이틀</a>
         </nav>
 
-        <a class="sidebar-home-link" href="/">블로그 홈으로 이동</a>
+        <a class="sidebar-home-link" th:href="@{/}">블로그 홈으로 이동</a>
     </aside>
 
     <section class="admin-content">
@@ -27,22 +22,13 @@
                 <p class="eyebrow">ADMINISTRATION</p>
                 <h1>대시보드</h1>
             </div>
-            <a class="button button-secondary" href="/">블로그 보기</a>
+            <a class="button button-secondary" th:href="@{/}">블로그 보기</a>
         </header>
 
         <section class="dashboard-summary" aria-label="블로그 상태">
-            <div class="summary-item">
-                <span>블로그 상태</span>
-                <strong>운영 중</strong>
-            </div>
-            <div class="summary-item">
-                <span>관리 항목</span>
-                <strong>기본 설정</strong>
-            </div>
-            <div class="summary-item">
-                <span>최근 작업</span>
-                <strong>준비 중</strong>
-            </div>
+            <div class="summary-item"><span>블로그 상태</span><strong>운영 중</strong></div>
+            <div class="summary-item"><span>관리 항목</span><strong>기본 설정</strong></div>
+            <div class="summary-item"><span>최근 작업</span><strong>준비 중</strong></div>
         </section>
 
         <section id="blog-management" class="dashboard-section" aria-labelledby="management-title">

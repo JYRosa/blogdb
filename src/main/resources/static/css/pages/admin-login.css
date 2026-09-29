@@ -1,0 +1,141 @@
+/* 관리자 로그인 (templates/admin/login.html) */
+
+.login-page {
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: minmax(280px, 1fr) minmax(360px, 540px);
+}
+
+/* ---------- Intro ---------- */
+.login-intro {
+    display: flex;
+    padding: clamp(42px, 8vw, 110px);
+    align-items: center;
+    background: var(--navy);
+    color: #fff;
+}
+
+.login-intro-inner {
+    max-width: 430px;
+}
+
+.login-intro .eyebrow {
+    color: #8bd7ff;
+}
+
+.login-intro h1 {
+    margin-bottom: 16px;
+    font-size: clamp(32px, 4vw, 48px);
+}
+
+.login-intro p {
+    color: rgba(255, 255, 255, .78);
+}
+
+.login-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    margin-top: 36px;
+}
+
+.login-stat {
+    min-height: 104px;
+    padding: 16px;
+    background: var(--blue);
+}
+
+.login-stat:nth-child(2) {
+    background: var(--teal);
+}
+
+.login-stat span {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 13px;
+    opacity: .82;
+}
+
+.login-stat strong {
+    font-size: 17px;
+}
+
+/* ---------- Form ---------- */
+.login-form-area {
+    display: grid;
+    padding: 48px;
+    place-items: center;
+    background: var(--white);
+}
+
+.login-panel {
+    width: min(100%, 366px);
+}
+
+.login-panel .page-copy {
+    margin-bottom: 30px;
+}
+
+.form-error {
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    border-left: 3px solid #ce613e;
+    background: #fff2ec;
+    color: #8e422e;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    height: 47px;
+    padding: 0 12px;
+    border: 1px solid #cbd5dc;
+    border-radius: 3px;
+    outline: 0;
+}
+
+.form-group input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px rgba(19, 120, 189, .13);
+}
+
+.login-home-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .login-intro {
+        padding: 46px 24px;
+    }
+
+    .login-form-area {
+        padding: 44px 24px;
+    }
+}
+
+@media (max-width: 460px) {
+    .login-stat-grid {
+        grid-template-columns: 1fr;
+    }
+}
