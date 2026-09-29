@@ -1,232 +1,304 @@
-/* 관리자 대시보드 (templates/admin/dashboard.html) */
+/* ==========================================================================
+   관리자 대시보드 (GET /admin)
+   760px 미만: 사이드바가 '브랜드 + 블로그 홈' 한 줄과 가로 탭 줄로 바뀜
+   ========================================================================== */
 
 .admin-layout {
     display: grid;
+    align-content: start;
     min-height: 100vh;
-    grid-template-columns: 244px minmax(0, 1fr);
+    min-height: 100dvh;
 }
 
-/* ---------- Sidebar ---------- */
-.admin-sidebar {
-    display: flex;
-    flex-direction: column;
-    padding: 28px 18px 22px;
-    background: var(--navy);
-    color: #fff;
-}
-
-.admin-brand {
-    padding: 0 10px;
-    font-size: 18px;
-    font-weight: 800;
-}
-
-.admin-brand span {
-    margin-left: 6px;
-    color: #9fc5df;
-    font-size: 12px;
-    font-weight: 500;
-}
-
-.admin-menu {
-    margin-top: 48px;
-}
-
-.menu-label {
-    margin: 0 0 9px;
-    padding: 0 10px;
-    color: #92b0c6;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .1em;
-}
-
-.menu-item {
-    display: block;
-    margin-bottom: 3px;
-    padding: 10px;
-    color: #b7cad7;
-    font-size: 14px;
-}
-
-.menu-item:hover {
-    background: rgba(255, 255, 255, .08);
-    color: #fff;
-}
-
-.menu-item.is-active {
-    background: var(--blue);
-    color: #fff;
-    font-weight: 700;
-}
-
-.sidebar-home-link {
-    margin-top: auto;
-    padding: 12px 10px;
-    border-top: 1px solid rgba(255, 255, 255, .18);
-    color: #b7cad7;
-    font-size: 14px;
-}
-
-/* ---------- Content ---------- */
-.admin-content {
-    width: min(100%, 1120px);
-    padding: 48px 58px 76px;
-}
-
-.admin-topbar {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 24px;
-    padding-bottom: 28px;
+/* ---------- 사이드바 (파일 탐색기) ---------- */
+.explorer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "brand home"
+        "menu menu";
+    align-items: center;
+    min-width: 0;
+    background: var(--panel-2);
     border-bottom: 1px solid var(--line);
 }
 
-.admin-topbar h1 {
-    margin-bottom: 0;
-}
-
-.dashboard-summary {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-    margin: 28px 0 42px;
-}
-
-.summary-item {
-    min-height: 118px;
-    padding: 21px;
-    color: #fff;
-    background: var(--blue);
-}
-
-.summary-item:nth-child(2) {
-    background: var(--teal);
-}
-
-.summary-item:nth-child(3) {
-    background: var(--navy);
-}
-
-.summary-item span {
-    display: block;
-    margin-bottom: 20px;
-    font-size: 13px;
-    opacity: .82;
-}
-
-.summary-item strong {
-    font-size: 20px;
-}
-
-.dashboard-section {
-    max-width: 850px;
-    margin-bottom: 34px;
-}
-
-.compact-heading {
-    margin-bottom: 17px;
-}
-
-.compact-heading p,
-.settings-description p,
-.notice-section p {
-    margin-bottom: 0;
-    color: var(--muted);
-    font-size: 14px;
-}
-
-/* ---------- Settings ---------- */
-.settings-row {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) auto;
+.admin-brand {
+    grid-area: brand;
+    display: flex;
     align-items: center;
-    gap: 18px;
-    padding: 22px;
-    border: 1px solid var(--line);
-    background: var(--white);
+    gap: var(--sp-2);
+    padding: 14px 16px;
+    color: var(--ink);
+    font: 700 1rem var(--font-mono);
+    text-decoration: none;
 }
 
-.settings-icon {
+.admin-brand svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+}
+
+.admin-menu {
+    grid-area: menu;
+    min-width: 0;
+}
+
+/* 모바일에서는 화면에서만 숨기고 스크린리더에는 남김 */
+.menu-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.admin-menu ul {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 16px 12px;
+    list-style: none;
+}
+
+.admin-menu a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+    color: var(--ink);
+    font: 500 var(--fs-sm) var(--font-mono);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .15s, color .15s, border-color .15s;
+}
+
+.admin-menu a:hover {
+    background: var(--sel);
+    color: var(--accent);
+}
+
+.admin-menu a[aria-current="page"] {
+    background: var(--sel);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.sidebar-home {
+    grid-area: home;
+    justify-self: end;
+    margin-right: 16px;
+}
+
+.sidebar-home .deco {
+    display: none;
+}
+
+/* ---------- 본문 ---------- */
+.admin-main {
     display: grid;
-    width: 44px;
-    height: 44px;
-    place-items: center;
-    background: #e9f3f9;
-    color: var(--navy);
-    font-family: Georgia, serif;
-    font-size: 21px;
+    align-content: start;
+    gap: var(--sp-6);
+    min-width: 0;
+    padding: var(--sp-5) var(--sp-4) var(--sp-8);
+}
+
+.admin-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: var(--sp-4);
+    border-bottom: 1px solid var(--line);
+}
+
+.admin-top h1 {
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+    line-height: var(--lh-tight);
+    letter-spacing: -.02em;
+}
+
+/* 상태 요약 3개 */
+.summary {
+    display: grid;
+    gap: 10px;
+}
+
+.sum {
+    display: grid;
+    gap: 4px;
+    padding: 14px 16px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-2);
+}
+
+.sum dt {
+    color: var(--muted);
+    font: var(--fs-xs) var(--font-mono);
+}
+
+.sum dd {
+    display: flex;
+    align-items: center;
+    font-size: var(--fs-lg);
+    font-weight: 600;
+}
+
+/* 블로그 관리 · 블로그 타이틀 설정 행 */
+.pane-desc {
+    padding: 14px 16px 0;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+}
+
+.setting {
+    display: grid;
+    gap: 14px;
+    margin: 14px 16px 16px;
+    padding: 16px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+    scroll-margin-top: var(--sp-4);
+}
+
+.setting:target {
+    border-color: var(--accent);
+}
+
+.setting .key {
+    color: var(--kw);
+    font: var(--fs-xs) var(--font-mono);
+}
+
+.setting h3 {
+    margin: 2px 0;
+    font-size: var(--fs-md);
     font-weight: 700;
 }
 
-.settings-description h3,
-.settings-description p {
-    margin-bottom: 0;
+.setting .desc {
+    color: var(--muted);
+    font-size: var(--fs-sm);
 }
 
-/* ---------- Notice ---------- */
-.notice-section {
-    padding: 24px;
-    border-left: 4px solid var(--teal);
-    background: #eaf8f6;
+/* 안내 박스: 코드 주석 모양 */
+.notice {
+    padding: 14px 16px;
+    border: 1px dashed var(--line);
+    border-radius: var(--r-2);
+    color: var(--muted);
+    font: var(--fs-sm)/1.9 var(--font-mono);
 }
 
-.notice-section h2 {
-    margin-bottom: 5px;
-    font-size: 16px;
+.notice::before {
+    content: "/**" / "";
+    display: block;
+}
+
+.notice::after {
+    content: " */" / "";
+    display: block;
+}
+
+.notice h2,
+.notice p {
+    padding-left: 1ch;
+    font: inherit;
+}
+
+.notice h2::before,
+.notice p::before {
+    content: "* " / "";
+}
+
+.notice h2 {
+    color: var(--ink);
+    font-weight: 700;
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 760px) {
+@media (min-width: 460px) {
+    .summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .setting {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+    }
+}
+
+@media (min-width: 760px) {
     .admin-layout {
+        grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    }
+
+    .explorer {
+        position: sticky;
+        top: 0;
         grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "brand"
+            "menu"
+            "."
+            "home";
+        align-items: stretch;
+        height: 100vh;
+        height: 100dvh;
+        border-right: 1px solid var(--line);
+        border-bottom: 0;
     }
 
-    .admin-sidebar {
-        min-height: auto;
-        padding: 20px 16px;
+    .admin-brand {
+        border-bottom: 1px solid var(--line);
     }
 
-    .admin-menu {
-        display: flex;
-        gap: 4px;
-        margin-top: 22px;
-        overflow-x: auto;
+    .menu-label {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip: auto;
+        padding: 18px 16px 6px;
+        color: var(--muted);
+        font: 500 var(--fs-xs) var(--font-mono);
     }
 
-    .menu-label,
-    .sidebar-home-link {
-        display: none;
+    .admin-menu ul {
+        display: grid;
+        gap: 2px;
+        overflow: visible;
+        padding: 0 8px;
     }
 
-    .menu-item {
-        flex: 0 0 auto;
+    .admin-menu a {
+        border-color: transparent;
     }
 
-    .admin-content {
-        padding: 38px 16px 56px;
+    .admin-menu a[aria-current="page"] {
+        border-color: transparent;
+        box-shadow: inset 2px 0 0 var(--accent);
     }
 
-    .admin-topbar {
-        align-items: flex-start;
-        flex-direction: column;
+    .sidebar-home {
+        justify-self: start;
+        margin: 16px;
     }
 
-    .dashboard-summary {
-        grid-template-columns: 1fr;
+    .sidebar-home .deco {
+        display: inline;
     }
 
-    .summary-item {
-        min-height: auto;
-    }
-
-    .settings-row {
-        grid-template-columns: 44px minmax(0, 1fr);
-    }
-
-    .settings-row .button {
-        grid-column: 1 / -1;
-        width: 100%;
+    .admin-main {
+        padding: var(--sp-6) var(--sp-7) var(--sp-8);
     }
 }

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .b { stroke: #18202B; } .t { stroke: #8F5700; }
+    @media (prefers-color-scheme: dark) { .b { stroke: #D6DDE6; } .t { stroke: #F0B35B; } }
+  </style>
+  <path class="b" d="M7 3.5H4.5v17H7M17 3.5h2.5v17H17"/>
+  <path class="t" d="M8.5 8h7" stroke-width="3"/>
+  <path class="b" d="M8.5 12h7M8.5 16h7"/>
+</svg>

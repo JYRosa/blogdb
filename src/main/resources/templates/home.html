@@ -4,53 +4,55 @@
 <body>
 <header th:replace="~{fragments/header :: header}"></header>
 
-<main class="page-shell">
-    <section class="home-hero">
-        <div>
-            <p class="eyebrow">MY BLOG DASHBOARD</p>
-            <h1>오늘의 기록을 한 곳에서 관리하세요.</h1>
-            <p class="page-copy">새로운 이야기와 블로그 정보를 차분하게 정리하는 개인 작업 공간입니다.</p>
-        </div>
+<main class="wrap home">
+    <section class="hero">
+        <p class="prompt" aria-hidden="true"><span class="u">guest@stackery</span>:<span class="d">~</span>$ cat README.md</p>
+        <h1>배운 것을 <em>push</em> 하고,<br>필요할 때 <em>peek</em> 합니다.</h1>
+        <p class="lede">Stackery는 개발하며 익힌 것을 스택처럼 위로 쌓아 두는 기술 블로그입니다. 가장 최근에 쌓은 기록이 언제나 맨 위에 놓입니다.</p>
     </section>
 
-    <div class="home-dashboard">
-        <aside>
-            <h2 class="home-side-title">블로그 현황</h2>
-            <div class="side-info">
-                <p>느린 기록은 일상과 생각을 담아두는 개인 블로그입니다.</p>
-                <dl>
-                    <div><dt>블로그 상태</dt><dd>운영 중</dd></div>
-                    <div><dt>관리 영역</dt><dd>준비됨</dd></div>
-                    <div><dt>최신 글</dt><dd>확인하기</dd></div>
-                </dl>
-            </div>
-        </aside>
+    <div class="cmds">
+        <a class="cmd" th:href="@{/blog/latest}">
+            <code aria-hidden="true">$ stackery <b>peek</b></code>
+            <strong>최신 글 조회</strong>
+            <span>스택 맨 위의 기록을 확인합니다.</span>
+        </a>
+        <a class="cmd" th:href="@{/blog(title='새로운 기록')}">
+            <code aria-hidden="true">$ stackery <b>push</b> <s>"새로운 기록"</s></code>
+            <strong>새 글 작성</strong>
+            <span>예시 제목을 스택에 한 겹 쌓습니다.</span>
+        </a>
+    </div>
 
-        <section>
-            <div class="workspace-title">
-                <h2>기록 관리</h2>
-                <p>저장된 글을 확인하거나 새 글을 추가할 수 있습니다.</p>
+    <div class="home-grid">
+        <section class="pane" aria-labelledby="recent-title">
+            <div class="pane-bar">
+                <h2 id="recent-title"><span class="file" aria-hidden="true">recent.log</span>최근 기록</h2>
+                <a class="link" th:href="@{/blog/latest}">전체 보기</a>
             </div>
-
-            <div class="action-grid">
-                <a class="action-tile action-tile-teal" th:href="@{/blog/latest}">
-                    <h2>최신 글 조회</h2>
-                    <p>가장 최근에 저장한 글을 확인합니다.</p>
-                </a>
-                <a class="action-tile action-tile-orange" th:href="@{/blog(title='새로운 기록')}">
-                    <h2>새 글 작성</h2>
-                    <p>예시 글을 작성합니다.</p>
-                </a>
+            <div class="code" aria-hidden="true">
+                <p class="ln c-com">// 가장 최근 기록부터 위에서 아래로</p>
+                <p class="ln"><span><span class="kw">stack</span>.<span class="fn">isEmpty</span>()  <span class="c-com">→</span> <span class="num">true</span></span></p>
             </div>
-
-            <section class="records-panel">
-                <div class="panel-heading">
-                    <h2>최근 기록</h2>
-                    <a th:href="@{/blog/latest}">전체 보기</a>
+            <div class="empty-stack">
+                <span class="bucket" aria-hidden="true">[ ]</span>
+                <div>
+                    <p class="t">아직 쌓인 기록이 없습니다.</p>
+                    <p>새 글을 push 하면 가장 최근 기록이 맨 위에 올라옵니다.</p>
                 </div>
-                <div class="record-empty">아직 표시할 기록이 없습니다.</div>
-            </section>
+            </div>
         </section>
+
+        <aside class="pane" aria-labelledby="status-title">
+            <div class="pane-bar">
+                <h2 id="status-title"><span class="file" aria-hidden="true">status</span>블로그 현황</h2>
+            </div>
+            <dl class="status">
+                <div class="row"><dt>블로그 상태</dt><dd><span class="dot" aria-hidden="true"></span>운영 중</dd></div>
+                <div class="row"><dt>관리 영역</dt><dd><span class="dot" aria-hidden="true"></span>준비됨</dd></div>
+                <div class="row"><dt>최신 글</dt><dd><span class="dot idle" aria-hidden="true"></span>확인하기</dd></div>
+            </dl>
+        </aside>
     </div>
 </main>
 </body>

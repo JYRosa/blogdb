@@ -1,141 +1,128 @@
-/* 관리자 로그인 (templates/admin/login.html) */
+/* ==========================================================================
+   관리자 로그인 (GET /admin/login)
+   점 격자 바탕 위 터미널 창으로 공개 영역과 구분
+   ========================================================================== */
 
-.login-page {
+body.login-screen {
     display: grid;
-    min-height: 100vh;
-    grid-template-columns: minmax(280px, 1fr) minmax(360px, 540px);
-}
-
-/* ---------- Intro ---------- */
-.login-intro {
-    display: flex;
-    padding: clamp(42px, 8vw, 110px);
-    align-items: center;
-    background: var(--navy);
-    color: #fff;
-}
-
-.login-intro-inner {
-    max-width: 430px;
-}
-
-.login-intro .eyebrow {
-    color: #8bd7ff;
-}
-
-.login-intro h1 {
-    margin-bottom: 16px;
-    font-size: clamp(32px, 4vw, 48px);
-}
-
-.login-intro p {
-    color: rgba(255, 255, 255, .78);
-}
-
-.login-stat-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    margin-top: 36px;
-}
-
-.login-stat {
-    min-height: 104px;
-    padding: 16px;
-    background: var(--blue);
-}
-
-.login-stat:nth-child(2) {
-    background: var(--teal);
-}
-
-.login-stat span {
-    display: block;
-    margin-bottom: 12px;
-    font-size: 13px;
-    opacity: .82;
-}
-
-.login-stat strong {
-    font-size: 17px;
-}
-
-/* ---------- Form ---------- */
-.login-form-area {
-    display: grid;
-    padding: 48px;
     place-items: center;
-    background: var(--white);
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: var(--sp-7) var(--sp-4);
+    background-image: radial-gradient(var(--line) 1px, transparent 1.2px);
+    background-size: 22px 22px;
 }
 
-.login-panel {
-    width: min(100%, 366px);
+.term {
+    width: 100%;
+    max-width: 900px;
+    overflow: hidden;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-3);
+    box-shadow: var(--shadow-1);
 }
 
-.login-panel .page-copy {
-    margin-bottom: 30px;
+.term-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 38px;
+    padding: 0 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font: var(--fs-xs) var(--font-mono);
 }
 
-.form-error {
-    margin-bottom: 18px;
-    padding: 10px 12px;
-    border-left: 3px solid #ce613e;
-    background: #fff2ec;
-    color: #8e422e;
-    font-size: 14px;
+.dots {
+    display: flex;
+    gap: 6px;
 }
 
-.form-group {
-    margin-bottom: 18px;
+.dots i {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--muted);
+    border-radius: 50%;
 }
 
-.form-group label {
-    display: block;
-    margin-bottom: 7px;
-    font-size: 14px;
+.term-body {
+    display: grid;
+}
+
+/* ---------- 왼쪽: 소개 · 상태 ---------- */
+.login-intro {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-4);
+    padding: var(--sp-6) var(--sp-5);
+    border-bottom: 1px solid var(--line);
+}
+
+.logo-static {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font: 700 1rem var(--font-mono);
+}
+
+.logo-static svg {
+    width: 22px;
+    height: 22px;
+}
+
+.display {
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.login-intro .status {
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+}
+
+/* ---------- 오른쪽: 폼 ---------- */
+.login-form {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-4);
+    padding: var(--sp-6) var(--sp-5);
+}
+
+.login-form h1 {
+    font-size: var(--fs-lg);
     font-weight: 700;
 }
 
-.form-group input {
-    width: 100%;
-    height: 47px;
-    padding: 0 12px;
-    border: 1px solid #cbd5dc;
-    border-radius: 3px;
-    outline: 0;
-}
-
-.form-group input:focus {
-    border-color: var(--blue);
-    box-shadow: 0 0 0 2px rgba(19, 120, 189, .13);
-}
-
-.login-home-link {
-    display: inline-block;
-    margin-top: 20px;
+.hint {
     color: var(--muted);
-    font-size: 14px;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    font-size: var(--fs-sm);
+}
+
+.form {
+    display: grid;
+    gap: var(--sp-4);
+}
+
+.login-form > .link {
+    justify-self: start;
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 760px) {
-    .login-page {
-        grid-template-columns: 1fr;
+@media (min-width: 760px) {
+    .term-body {
+        grid-template-columns: 1fr 1fr;
     }
 
     .login-intro {
-        padding: 46px 24px;
+        padding: var(--sp-7);
+        border-right: 1px solid var(--line);
+        border-bottom: 0;
     }
 
-    .login-form-area {
-        padding: 44px 24px;
-    }
-}
-
-@media (max-width: 460px) {
-    .login-stat-grid {
-        grid-template-columns: 1fr;
+    .login-form {
+        padding: var(--sp-7);
     }
 }

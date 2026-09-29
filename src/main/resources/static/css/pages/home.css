@@ -1,148 +1,187 @@
-/* 홈 (templates/home.html) */
+/* ==========================================================================
+   홈 페이지 (GET /)
+   ========================================================================== */
 
-.home-hero {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 32px;
-    padding-bottom: 29px;
-    border-bottom: 1px solid var(--line);
-}
-
-.home-dashboard {
+.home {
     display: grid;
-    grid-template-columns: 1.1fr 1.9fr;
-    gap: 28px;
-    padding-top: 30px;
+    gap: var(--sp-7);
+    padding-block: var(--sp-7) var(--sp-8);
 }
 
-/* ---------- Side info ---------- */
-.home-side-title {
-    margin-bottom: 15px;
-    font-size: 17px;
+/* ---------- Hero ---------- */
+.hero {
+    display: grid;
+    gap: var(--sp-4);
+    max-width: 800px;
 }
 
-.side-info {
-    padding: 22px;
-    border: 1px solid var(--line);
-    background: var(--white);
-}
-
-.side-info p {
-    margin-bottom: 16px;
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.side-info dl {
-    margin: 0;
-}
-
-.side-info div {
-    display: flex;
-    justify-content: space-between;
-    padding: 9px 0;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
-}
-
-.side-info dt {
-    color: var(--muted);
-}
-
-.side-info dd {
-    margin: 0;
+.hero h1 {
+    font-size: var(--fs-2xl);
     font-weight: 700;
+    line-height: var(--lh-tight);
+    letter-spacing: -.02em;
 }
 
-/* ---------- Workspace ---------- */
-.workspace-title {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    margin-bottom: 15px;
+.hero h1 em {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-style: normal;
 }
 
-.workspace-title p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.action-grid {
+/* ---------- 명령 카드 (최신 글 조회 / 새 글 작성) ---------- */
+.cmds {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 4px;
+    gap: 12px;
 }
 
-.action-tile {
-    min-height: 142px;
-    padding: 22px;
-    color: #fff;
-}
-
-.action-tile h2 {
-    margin-bottom: 9px;
-    color: inherit;
-}
-
-.action-tile p {
-    margin-bottom: 0;
-    opacity: .86;
-    font-size: 14px;
-}
-
-.action-tile-blue   { background: var(--blue); }
-.action-tile-navy   { background: var(--navy); }
-.action-tile-teal   { background: var(--teal); }
-.action-tile-orange { background: var(--orange); }
-
-/* ---------- Records ---------- */
-.records-panel {
-    margin-top: 28px;
-    border-top: 2px solid var(--ink);
-    background: var(--white);
-}
-
-.panel-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.cmd {
+    display: grid;
+    gap: 6px;
     padding: 16px 18px;
-    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-2);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color .15s, background-color .15s;
 }
 
-.panel-heading h2 {
-    margin: 0;
-    font-size: 16px;
-}
-
-.panel-heading a {
-    color: var(--blue);
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.record-empty {
-    padding: 22px 18px;
+.cmd code {
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--fs-sm);
+    overflow-wrap: anywhere;
+}
+
+.cmd code b {
+    color: var(--kw);
+    font-weight: 600;
+}
+
+.cmd code s {
+    color: var(--str);
+    text-decoration: none;
+}
+
+.cmd strong {
+    font-size: var(--fs-lg);
+}
+
+.cmd strong::after {
+    content: "→" / "";
+    display: inline-block;
+    margin-left: var(--sp-2);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    transition: transform .15s;
+}
+
+.cmd > span {
+    color: var(--muted);
+    font-size: var(--fs-sm);
+}
+
+.cmd:hover {
+    background: var(--panel-2);
+    border-color: var(--accent);
+}
+
+.cmd:hover strong::after {
+    transform: translateX(3px);
+}
+
+.cmd:active {
+    transform: translateY(1px);
+}
+
+/* ---------- 최근 기록 · 블로그 현황 ---------- */
+.home-grid {
+    display: grid;
+    gap: var(--sp-5);
+}
+
+.code {
+    counter-reset: ln;
+    padding: 12px 0 4px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    line-height: 1.9;
+}
+
+.code .ln {
+    counter-increment: ln;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding-right: 14px;
+}
+
+.code .ln::before {
+    content: counter(ln);
+    padding-right: 14px;
+    color: var(--muted);
+    text-align: right;
+    opacity: .6;
+    user-select: none;
+}
+
+.c-com {
+    color: var(--muted);
+}
+
+.kw {
+    color: var(--kw);
+}
+
+.num {
+    color: var(--accent);
+}
+
+.fn {
+    color: var(--fn);
+}
+
+.empty-stack {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+    padding: 12px 14px 22px 58px;
+}
+
+.bucket {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 120px;
+    height: 78px;
+    border: 2px solid var(--muted);
+    border-top: 0;
+    border-radius: 0 0 6px 6px;
+    color: var(--muted);
+    font: var(--fs-xs) var(--font-mono);
+}
+
+.empty-stack .t {
+    font-weight: 600;
+}
+
+.empty-stack p:not(.t) {
+    color: var(--muted);
+    font-size: var(--fs-sm);
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 760px) {
-    .home-hero {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .home-dashboard {
-        grid-template-columns: 1fr;
+@media (min-width: 460px) {
+    .cmds {
+        grid-template-columns: 1fr 1fr;
     }
 }
 
-@media (max-width: 460px) {
-    .action-grid {
-        grid-template-columns: 1fr;
+@media (min-width: 760px) {
+    .hero h1 {
+        font-size: var(--fs-3xl);
+    }
+
+    .home-grid {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     }
 }

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+    Stackery 심볼: 괄호 속에 쌓인 세 줄, 맨 위 한 줄이 방금 push 한 기록
+    사용법: <svg th:replace="~{fragments/logo :: mark}"></svg>
+-->
+<svg th:fragment="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M7 3.5H4.5v17H7M17 3.5h2.5v17H17"/>
+    <path d="M8.5 8h7" style="stroke: var(--accent)" stroke-width="2.6"/>
+    <path d="M8.5 12h7M8.5 16h7"/>
+</svg>
+</body>
+</html>

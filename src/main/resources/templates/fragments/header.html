@@ -1,18 +1,29 @@
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <body>
-<!-- 공통 상단 헤더. 사용법: <header th:replace="~{fragments/header :: header}"></header> -->
-<header class="app-header" th:fragment="header">
-    <div class="app-header-inner">
-        <a class="brand-wrap" th:href="@{/}">
-            <span class="menu-mark"><span></span><span></span><span></span></span>
-            <span class="brand">느린 기록<small>Blog workspace</small></span>
+<!--
+    공통 상단 헤더. 사용법: <header th:replace="~{fragments/header :: header}"></header>
+    760px 이상은 nav-desk, 미만은 details/summary 메뉴(JS 없음)
+-->
+<header class="hdr" th:fragment="header">
+    <div class="wrap hdr-in">
+        <a class="logo" th:href="@{/}">
+            <svg th:replace="~{fragments/logo :: mark}"></svg>
+            <span>stackery</span><span class="cursor" aria-hidden="true"></span>
         </a>
-        <nav class="top-nav">
-            <a th:href="@{/blog/latest}">최신 글</a>
-            <a th:href="@{/admin}">관리 화면</a>
-            <a class="header-login" th:href="@{/admin/login}">관리자 로그인</a>
+        <nav class="nav-desk" aria-label="주요 메뉴">
+            <a th:href="@{/blog/latest}"><span class="p" aria-hidden="true">./</span>최신 글</a>
+            <a th:href="@{/admin}"><span class="p" aria-hidden="true">./</span>관리 화면</a>
+            <a class="nav-login" th:href="@{/admin/login}"><span class="p" aria-hidden="true">$</span> 관리자 로그인</a>
         </nav>
+        <details class="nav-mob">
+            <summary><span class="p" aria-hidden="true">$</span> 메뉴</summary>
+            <nav aria-label="주요 메뉴">
+                <a th:href="@{/blog/latest}"><span class="p" aria-hidden="true">./</span>최신 글</a>
+                <a th:href="@{/admin}"><span class="p" aria-hidden="true">./</span>관리 화면</a>
+                <a th:href="@{/admin/login}"><span class="p" aria-hidden="true">$</span> 관리자 로그인</a>
+            </nav>
+        </details>
     </div>
 </header>
 </body>

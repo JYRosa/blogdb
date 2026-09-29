@@ -1,58 +1,61 @@
 <!DOCTYPE html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/head :: head('관리자 페이지', 'admin-dashboard')}"></head>
+<head th:replace="~{fragments/head :: head('관리자 대시보드', 'admin-dashboard')}"></head>
 <body>
-<main class="admin-layout">
-    <aside class="admin-sidebar">
-        <a class="admin-brand" th:href="@{/}">느린 기록 <span>관리</span></a>
+<div class="admin-layout">
+    <aside class="explorer">
+        <a class="admin-brand" th:href="@{/}"><svg th:replace="~{fragments/logo :: mark}"></svg>stackery <span class="tag">admin</span></a>
 
-        <nav class="admin-menu" aria-label="관리자 메뉴">
-            <p class="menu-label">관리 메뉴</p>
-            <a class="menu-item is-active" th:href="@{/admin}">대시보드</a>
-            <a class="menu-item" href="#blog-management">블로그 관리</a>
-            <a class="menu-item" href="#title-settings">블로그 타이틀</a>
+        <nav class="admin-menu" aria-labelledby="menu-label">
+            <p class="menu-label" id="menu-label">관리 메뉴</p>
+            <ul>
+                <li><a th:href="@{/admin}" aria-current="page"><span class="p" aria-hidden="true">~</span>대시보드</a></li>
+                <li><a href="#blog-management"><span class="p" aria-hidden="true">#</span>블로그 관리</a></li>
+                <li><a href="#title-settings"><span class="p" aria-hidden="true">#</span>블로그 타이틀</a></li>
+            </ul>
         </nav>
 
-        <a class="sidebar-home-link" th:href="@{/}">블로그 홈으로 이동</a>
+        <a class="link sidebar-home" th:href="@{/}"><span class="deco" aria-hidden="true">cd ~ </span>블로그 홈으로 이동</a>
     </aside>
 
-    <section class="admin-content">
-        <header class="admin-topbar">
+    <main class="admin-main">
+        <header class="admin-top">
             <div>
-                <p class="eyebrow">ADMINISTRATION</p>
+                <p class="prompt" aria-hidden="true">$ stackery admin status</p>
                 <h1>대시보드</h1>
             </div>
-            <a class="button button-secondary" th:href="@{/}">블로그 보기</a>
+            <a class="btn btn-ghost" th:href="@{/}">블로그 보기</a>
         </header>
 
-        <section class="dashboard-summary" aria-label="블로그 상태">
-            <div class="summary-item"><span>블로그 상태</span><strong>운영 중</strong></div>
-            <div class="summary-item"><span>관리 항목</span><strong>기본 설정</strong></div>
-            <div class="summary-item"><span>최근 작업</span><strong>준비 중</strong></div>
+        <section aria-label="블로그 상태 요약">
+            <dl class="summary">
+                <div class="sum"><dt>블로그 상태</dt><dd><span class="dot" aria-hidden="true"></span>운영 중</dd></div>
+                <div class="sum"><dt>관리 항목</dt><dd><span class="dot" aria-hidden="true"></span>기본 설정</dd></div>
+                <div class="sum"><dt>최근 작업</dt><dd><span class="dot idle" aria-hidden="true"></span>준비 중</dd></div>
+            </dl>
         </section>
 
-        <section id="blog-management" class="dashboard-section" aria-labelledby="management-title">
-            <div class="section-heading compact-heading">
-                <p class="eyebrow">BLOG SETTINGS</p>
-                <h2 id="management-title">블로그 관리</h2>
-                <p>방문자에게 보이는 블로그의 기본 정보를 관리합니다.</p>
+        <section id="blog-management" class="pane" aria-labelledby="management-title">
+            <div class="pane-bar">
+                <h2 id="management-title"><span class="file" aria-hidden="true">settings</span>블로그 관리</h2>
             </div>
+            <p class="pane-desc">방문자에게 보이는 블로그 기본 정보를 관리합니다.</p>
 
-            <div id="title-settings" class="settings-row">
-                <div class="settings-icon" aria-hidden="true">T</div>
-                <div class="settings-description">
+            <div id="title-settings" class="setting">
+                <div>
+                    <p class="key" aria-hidden="true">blog.title</p>
                     <h3>블로그 타이틀</h3>
-                    <p>홈 화면과 브라우저 제목에 표시되는 블로그 이름을 수정합니다.</p>
+                    <p class="desc">홈 화면과 브라우저 탭 제목에 표시되는 블로그 이름을 바꿉니다.</p>
                 </div>
-                <button class="button button-primary" type="button">타이틀 수정</button>
+                <button class="btn btn-primary" type="button">타이틀 수정</button>
             </div>
         </section>
 
-        <section class="dashboard-section notice-section" aria-labelledby="notice-title">
+        <section class="notice" aria-labelledby="notice-title">
             <h2 id="notice-title">안내</h2>
-            <p>추가 관리 기능은 순서대로 준비할 수 있습니다.</p>
+            <p>추가 관리 기능은 하나씩 순서대로 붙여 나갈 예정입니다.</p>
         </section>
-    </section>
-</main>
+    </main>
+</div>
 </body>
 </html>

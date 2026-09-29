@@ -1,82 +1,221 @@
-/* 블로그 결과 화면 (templates/blog/latest.html, templates/blog/saved.html) */
+/* ==========================================================================
+   글 화면: 최신 글 (GET /blog/latest), 저장 완료 (GET /blog?title=…)
+   ========================================================================== */
 
-.result-page {
-    padding-top: 44px;
+.page {
+    padding-block: var(--sp-6) var(--sp-8);
 }
 
-.result-grid {
+.page-grid {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 28px;
-    margin-top: 28px;
+    gap: var(--sp-5);
 }
 
-/* ---------- Side menu ---------- */
-.result-menu {
-    padding: 22px;
-    background: var(--navy);
-    color: #fff;
+/* ---------- 보조 메뉴: 파일 트리 ---------- */
+.tree {
+    align-self: start;
+    padding: 10px 8px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-2);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
 }
 
-.result-menu h2 {
-    font-size: 17px;
-}
-
-.result-menu a {
-    display: block;
-    padding: 10px 0;
-    border-top: 1px solid rgba(255, 255, 255, .18);
-    color: #d5e2eb;
-    font-size: 14px;
-}
-
-/* ---------- Result card ---------- */
-.result-card {
-    padding: 32px;
-    border-top: 3px solid var(--blue);
-    background: var(--white);
-}
-
-.result-card h2 {
-    margin-bottom: 22px;
-}
-
-.result-value {
-    padding: 20px;
-    background: #f7f9fa;
-}
-
-.result-value strong {
-    display: block;
-    margin-bottom: 7px;
-    font-size: 22px;
-}
-
-.result-value span {
+.tree-root {
+    padding: 2px 8px 6px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: var(--fs-xs);
 }
 
-.empty-result {
-    margin: 0;
-    color: var(--muted);
+.tree ul {
+    display: grid;
+    list-style: none;
 }
 
-.result-actions {
+.tree a {
     display: flex;
-    gap: 10px;
-    margin-top: 24px;
+    gap: var(--sp-2);
+    padding: 7px 8px;
+    border-radius: var(--r-1);
+    color: var(--ink);
+    text-decoration: none;
+    transition: background-color .15s, color .15s;
+}
+
+.tree li a::before {
+    content: "├─" / "";
+    color: var(--muted);
+}
+
+.tree li:last-child a::before {
+    content: "└─" / "";
+}
+
+.tree a:hover {
+    background: var(--sel);
+    color: var(--accent);
+}
+
+.tree a[aria-current="page"] {
+    background: var(--sel);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ---------- 본문 ---------- */
+.page-main {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-4);
+    min-width: 0;
+}
+
+.page-main h1 {
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+    line-height: var(--lh-tight);
+    letter-spacing: -.02em;
+}
+
+.page-main .notice-ok {
+    max-width: 760px;
+}
+
+/* ---------- 스택 카드: 맨 위 기록 + 아래로 비치는 이전 겹 ---------- */
+.stack {
+    position: relative;
+    max-width: 760px;
+    margin-block: var(--sp-3) 28px;
+}
+
+.stack .top {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 12px;
+    padding: 28px var(--sp-5) var(--sp-5);
+    background: var(--panel);
+    border: 1px solid var(--accent);
+    border-radius: var(--r-2);
+}
+
+.stack .layer {
+    position: absolute;
+    right: 12px;
+    bottom: -10px;
+    left: 12px;
+    z-index: 1;
+    height: 40px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 var(--r-2) var(--r-2);
+}
+
+.stack .layer.l2 {
+    right: 24px;
+    bottom: -20px;
+    left: 24px;
+    z-index: 0;
+}
+
+.top-label {
+    position: absolute;
+    top: -11px;
+    left: 16px;
+    padding: 5px 8px;
+    border-radius: 3px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font: 700 11px/1 var(--font-mono);
+}
+
+/* 저장 완료: 방금 push 한 기록 */
+.stack.is-new .top {
+    border-color: var(--ok);
+}
+
+.stack.is-new .top-label {
+    background: var(--ok);
+    color: var(--on-ok);
+}
+
+.log {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    overflow-wrap: anywhere;
+}
+
+.log .ts {
+    color: var(--fn);
+}
+
+.log .op {
+    color: var(--str);
+    font-weight: 700;
+}
+
+.log .c-com {
+    color: var(--muted);
+}
+
+.post-title {
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.kv .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: var(--fs-sm);
+}
+
+.kv dt {
+    color: var(--muted);
+}
+
+/* ---------- 빈 상태 ---------- */
+.stack-empty {
+    display: grid;
+    gap: var(--sp-2);
+    max-width: 760px;
+    margin-top: var(--sp-3);
+    padding: var(--sp-5);
+    border: 1px dashed var(--muted);
+    border-radius: var(--r-2);
+}
+
+.stack-empty .out {
+    color: var(--muted);
+    font: var(--fs-sm) var(--font-mono);
+}
+
+.stack-empty .out b {
+    color: var(--kw);
+    font-weight: 600;
+}
+
+.stack-empty h2 {
+    font-size: var(--fs-lg);
+    font-weight: 700;
+}
+
+.stack-empty p:not(.out) {
+    color: var(--muted);
+    font-size: var(--fs-sm);
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 760px) {
-    .result-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 460px) {
-    .result-actions {
-        flex-direction: column;
+@media (min-width: 760px) {
+    .page-grid {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: var(--sp-7);
     }
 }
