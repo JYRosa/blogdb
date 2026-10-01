@@ -1,7 +1,8 @@
 package com.example.blogdb.admin.repository;
 
-import com.example.blogdb.admin.domain.Admin;
 import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.example.blogdb.admin.entity.Admin;
 
 import java.util.Optional;
 

@@ -14,14 +14,44 @@
         <nav class="nav-desk" aria-label="주요 메뉴">
             <a th:href="@{/blog/latest}"><span class="p" aria-hidden="true">./</span>최신 글</a>
             <a th:href="@{/admin}"><span class="p" aria-hidden="true">./</span>관리 화면</a>
-            <a class="nav-login" th:href="@{/admin/login}"><span class="p" aria-hidden="true">$</span> 관리자 로그인</a>
+            <a class="nav-login"
+                th:if="${session.loginAdmin == null}"
+                th:href="@{/admin/login}">
+                    <span class="p" aria-hidden="true">$</span>
+                    관리자 로그인
+                </a>
+
+                <form class="nav-logout"
+                    th:if="${session.loginAdmin != null}"
+                    th:action="@{/admin/logout}"
+                    method="post">
+                    <button class="nav-login nav-logout-button" type="submit">
+                        <span class="p" aria-hidden="true">$</span>
+                        로그아웃
+                    </button>
+                </form>
         </nav>
         <details class="nav-mob">
             <summary><span class="p" aria-hidden="true">$</span> 메뉴</summary>
             <nav aria-label="주요 메뉴">
                 <a th:href="@{/blog/latest}"><span class="p" aria-hidden="true">./</span>최신 글</a>
                 <a th:href="@{/admin}"><span class="p" aria-hidden="true">./</span>관리 화면</a>
-                <a th:href="@{/admin/login}"><span class="p" aria-hidden="true">$</span> 관리자 로그인</a>
+                <a class="nav-login"
+                th:if="${session.loginAdmin == null}"
+                th:href="@{/admin/login}">
+                    <span class="p" aria-hidden="true">$</span>
+                    관리자 로그인
+                </a>
+
+                <form class="nav-logout"
+                    th:if="${session.loginAdmin != null}"
+                    th:action="@{/admin/logout}"
+                    method="post">
+                    <button class="nav-login nav-logout-button" type="submit">
+                        <span class="p" aria-hidden="true">$</span>
+                        로그아웃
+                    </button>
+                </form>
             </nav>
         </details>
     </div>

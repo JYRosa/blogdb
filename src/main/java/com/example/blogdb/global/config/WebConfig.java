@@ -12,6 +12,9 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new AdminLoginInterceptor())
                 .addPathPatterns("/admin", "/admin/**")
-                .excludePathPatterns("/admin/login");
+                .excludePathPatterns(
+                        "/admin/login",
+                        "/admin/signup"
+                );
     }
 }

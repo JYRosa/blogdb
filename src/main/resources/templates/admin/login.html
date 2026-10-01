@@ -23,6 +23,11 @@
         <section class="login-form" aria-labelledby="login-title">
             <h1 id="login-title">관리자 로그인</h1>
             <p class="hint">관리자 계정 정보를 입력하세요.</p>
+            <p class="hint" role="status"
+                th:if="${signupSuccess != null}"
+                th:text="${signupSuccess}">
+                    관리자 계정이 생성되었습니다. 로그인해 주세요.
+            </p>
 
             <form class="form" th:action="@{/admin/login}" method="post">
                 <p class="alert" id="login-error" role="alert" th:if="${loginError}">
@@ -46,7 +51,9 @@
                 </div>
                 <button class="btn btn-primary btn-full" type="submit">로그인 <span class="kbd" aria-hidden="true">↵</span></button>
             </form>
-
+            <a class="btn btn-ghost" th:href="@{/admin/signup}">
+                관리자 계정 생성
+            </a>
             <a class="link" th:href="@{/}"><span aria-hidden="true">cd ~ </span>블로그 홈으로 돌아가기</a>
         </section>
     </div>

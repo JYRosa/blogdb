@@ -2,6 +2,7 @@ package com.example.blogdb.admin.controller;
 
 import com.example.blogdb.admin.auth.AdminSession;
 import com.example.blogdb.admin.dto.AdminLoginRequest;
+import com.example.blogdb.admin.dto.AdminSignupRequest;
 import com.example.blogdb.admin.service.AdminService;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
@@ -11,6 +12,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import com.example.blogdb.admin.dto.AdminLoginInfo;
+import java.util.Optional;
 
 @Controller
 @RequestMapping("/admin")
@@ -24,19 +31,90 @@ public class AdminController {
         return "admin/dashboard";
     }
 
+    @GetMapping("/signup")
+    public String signupForm() {
+        return "admin/signup";
+    }
+
+    @PostMapping("/signup")
+    public String signup(
+            @ModelAttribute AdminSignupRequest request,
+            Model model,
+            RedirectAttributes redirectAttributes
+    ) {
+        try {
+            adminService.createInitialAdmin(request);
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            model.addAttribute("signupError", e.getMessage());
+            model.addAttribute("username", request.username());
+            return "admin/signup";
+        }
+
+        redirectAttributes.addFlashAttribute(
+                "signupSuccess",
+                "관리자 계정이 생성되었습니다. 로그인해 주세요."
+        );
+
+        return "redirect:/admin/login";
+    }
+
     @GetMapping("/login")
     public String loginForm() {
         return "admin/login";
     }
 
     @PostMapping("/login")
-    public String login(@ModelAttribute AdminLoginRequest request, HttpSession session, Model model) {
-        if (!adminService.authenticate(request.username(), request.password())) {
-            model.addAttribute("loginError", "아이디 또는 비밀번호가 올바르지 않습니다.");
+    public String login(
+            @ModelAttribute AdminLoginRequest request,
+            HttpServletRequest servletRequest,
+            Model model
+    ) {
+        Optional<AdminLoginInfo> result = adminService.authenticate(
+                request.username(),
+                request.password()
+        );
+
+        if (result.isEmpty()) {
+            model.addAttribute(
+                    "loginError",
+                    "아이디 또는 비밀번호가 올바르지 않습니다."
+            );
+
             return "admin/login";
         }
 
-        session.setAttribute(AdminSession.USERNAME, request.username());
+        AdminLoginInfo loginAdmin = result.get();
+
+        HttpSession session = servletRequest.getSession();
+        servletRequest.changeSessionId();
+
+        session.setAttribute(
+                AdminSession.LOGIN_ADMIN,
+                loginAdmin
+        );
+
+
         return "redirect:/admin";
     }
+
+    @PostMapping("/logout")
+        public String logout(
+                HttpServletRequest request,
+                HttpServletResponse response
+        ) {
+            HttpSession session = request.getSession(false);
+
+            if (session != null) {
+                session.invalidate();
+            }
+
+            Cookie sessionCookie = new Cookie("JSESSIONID", "");
+            sessionCookie.setPath("/");
+            sessionCookie.setMaxAge(0);
+            sessionCookie.setHttpOnly(true);
+
+            response.addCookie(sessionCookie);
+
+            return "redirect:/";
+        }
 }

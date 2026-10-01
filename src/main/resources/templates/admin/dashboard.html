@@ -24,7 +24,36 @@
                 <p class="prompt" aria-hidden="true">$ stackery admin status</p>
                 <h1>대시보드</h1>
             </div>
-            <a class="btn btn-ghost" th:href="@{/}">블로그 보기</a>
+            <div>
+                <div>
+                    <p>
+                        관리자 번호:
+                        <strong th:text="${session.loginAdmin.id()}">1</strong>
+                    </p>
+
+                    <p>
+                        로그인 관리자:
+                        <strong th:text="${session.loginAdmin.username()}">
+                            관리자 ID
+                        </strong>
+                    </p>
+
+                    <p>
+                        역할:
+                        <strong th:text="${session.loginAdmin.role()}">
+                            MAIN_ADMIN
+                        </strong>
+                    </p>
+                </div>
+
+                <a class="btn btn-ghost" th:href="@{/}">블로그 보기</a>
+
+                <form th:action="@{/admin/logout}" method="post">
+                    <button class="btn btn-ghost" type="submit">
+                        로그아웃
+                    </button>
+                </form>
+            </div>
         </header>
 
         <section aria-label="블로그 상태 요약">
