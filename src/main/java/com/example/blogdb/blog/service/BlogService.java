@@ -25,4 +25,34 @@ public class BlogService {
         return blogRepository.findTopByOrderBySavedDateDesc()
                 .map(BlogTitleResponse::from);
     }
+
+    @Transactional
+    public BlogTitleResponse updateTitle(String title) {
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException(
+                    "블로그 제목을 입력하세요."
+            );
+        }
+
+        String trimmedTitle = title.strip();
+
+        if (trimmedTitle.length() > 255) {
+            throw new IllegalArgumentException(
+                    "블로그 제목은 255자 이하로 입력하세요."
+            );
+        }
+
+        Blog blog = blogRepository.findTopByOrderBySavedDateDesc()
+                .orElse(null);
+
+        if (blog == null) {
+            blog = new Blog(trimmedTitle);
+        } else {
+            blog.changeTitle(trimmedTitle);
+        }
+
+        return BlogTitleResponse.from(
+                blogRepository.save(blog)
+        );
+    }
 }

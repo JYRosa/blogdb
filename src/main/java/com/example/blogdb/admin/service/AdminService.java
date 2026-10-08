@@ -61,4 +61,8 @@ public class AdminService {
                         admin.getRole()
                 ));
     }
+
+    public long countAdmins() {
+        return adminRepository.count();
+        }
 }

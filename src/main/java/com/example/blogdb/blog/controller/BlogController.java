@@ -6,7 +6,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/blog")
@@ -16,9 +15,8 @@ public class BlogController {
     private final BlogService blogService;
 
     @GetMapping
-    public String save(@RequestParam String title, Model model) {
-        model.addAttribute("blog", blogService.saveTitle(title));
-        return "blog/saved";
+    public String titleSettings() {
+        return "redirect:/admin#title-settings";
     }
 
     @GetMapping("/latest")

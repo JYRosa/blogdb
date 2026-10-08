@@ -224,6 +224,45 @@
     font-weight: 700;
 }
 
+/* 블로그 관리 하위 메뉴 */
+.admin-menu .admin-submenu {
+    display: grid;
+    gap: 2px;
+    margin: 4px 0 0;
+    padding: 0 0 0 14px;
+    overflow: visible;
+    list-style: none;
+}
+
+.admin-menu .admin-submenu a {
+    font-size: var(--fs-xs);
+}
+
+/* 블로그 제목 수정 영역 */
+.setting.title-setting {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.title-form {
+    display: grid;
+    gap: 12px;
+}
+
+.title-form .field {
+    min-width: 0;
+}
+
+.title-form .btn {
+    justify-self: start;
+}
+
+@media (min-width: 600px) {
+    .title-form {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+    }
+}
+
 /* ---------- Responsive ---------- */
 @media (min-width: 460px) {
     .summary {

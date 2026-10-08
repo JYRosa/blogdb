@@ -18,6 +18,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import com.example.blogdb.admin.dto.AdminLoginInfo;
 import java.util.Optional;
+import com.example.blogdb.blog.service.BlogService;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequestMapping("/admin")
@@ -25,10 +27,53 @@ import java.util.Optional;
 public class AdminController {
 
     private final AdminService adminService;
+    private final BlogService blogService;
 
     @GetMapping
-    public String dashboard() {
+    public String dashboard(Model model) {
+        String storedTitle = blogService.findLatestTitle()
+                .map(response -> response.title())
+                .orElse("");
+
+        model.addAttribute(
+                "blogTitle",
+                storedTitle.isBlank() ? "미설정" : storedTitle
+        );
+
+        if (!model.containsAttribute("titleInput")) {
+            model.addAttribute("titleInput", storedTitle);
+        }
+
+        model.addAttribute("adminCount", adminService.countAdmins());
+
         return "admin/dashboard";
+    }
+
+    @PostMapping("/blog/title")
+    public String updateBlogTitle(
+            @RequestParam(defaultValue = "") String title,
+            RedirectAttributes redirectAttributes
+    ) {
+        try {
+            blogService.updateTitle(title);
+
+            redirectAttributes.addFlashAttribute(
+                    "titleSuccess",
+                    "블로그 제목이 변경되었습니다."
+            );
+        } catch (IllegalArgumentException e) {
+            redirectAttributes.addFlashAttribute(
+                    "titleError",
+                    e.getMessage()
+            );
+
+            redirectAttributes.addFlashAttribute(
+                    "titleInput",
+                    title
+            );
+        }
+
+        return "redirect:/admin#title-settings";
     }
 
     @GetMapping("/signup")

@@ -27,4 +27,9 @@ public class Blog {
         this.title = title;
         this.savedDate = LocalDateTime.now();
     }
+
+    public void changeTitle(String title) {
+        this.title = title;
+        this.savedDate = LocalDateTime.now();
+    }
 }

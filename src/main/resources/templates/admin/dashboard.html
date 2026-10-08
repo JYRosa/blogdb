@@ -8,10 +8,30 @@
 
         <nav class="admin-menu" aria-labelledby="menu-label">
             <p class="menu-label" id="menu-label">관리 메뉴</p>
+
             <ul>
-                <li><a th:href="@{/admin}" aria-current="page"><span class="p" aria-hidden="true">~</span>대시보드</a></li>
-                <li><a href="#blog-management"><span class="p" aria-hidden="true">#</span>블로그 관리</a></li>
-                <li><a href="#title-settings"><span class="p" aria-hidden="true">#</span>블로그 타이틀</a></li>
+                <li>
+                    <a th:href="@{/admin}" aria-current="page">
+                        <span class="p" aria-hidden="true">~</span>
+                        대시보드
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#blog-management">
+                        <span class="p" aria-hidden="true">#</span>
+                        블로그 관리
+                    </a>
+
+                    <ul class="admin-submenu">
+                        <li>
+                            <a href="#title-settings">
+                                <span class="p" aria-hidden="true">└</span>
+                                블로그 타이틀
+                            </a>
+                        </li>
+                    </ul>
+                </li>
             </ul>
         </nav>
 
@@ -56,11 +76,29 @@
             </div>
         </header>
 
-        <section aria-label="블로그 상태 요약">
+        <section aria-label="블로그 현황">
             <dl class="summary">
-                <div class="sum"><dt>블로그 상태</dt><dd><span class="dot" aria-hidden="true"></span>운영 중</dd></div>
-                <div class="sum"><dt>관리 항목</dt><dd><span class="dot" aria-hidden="true"></span>기본 설정</dd></div>
-                <div class="sum"><dt>최근 작업</dt><dd><span class="dot idle" aria-hidden="true"></span>준비 중</dd></div>
+                <div class="sum">
+                    <dt>블로그 상태</dt>
+                    <dd>
+                        <span class="dot" aria-hidden="true"></span>
+                        운영 중
+                    </dd>
+                </div>
+
+                <div class="sum">
+                    <dt>블로그 제목</dt>
+                    <dd>
+                        <span th:text="${blogTitle}">미설정</span>
+                    </dd>
+                </div>
+
+                <div class="sum">
+                    <dt>등록된 관리자</dt>
+                    <dd>
+                        <span th:text="|${adminCount}명|">0명</span>
+                    </dd>
+                </div>
             </dl>
         </section>
 
@@ -70,13 +108,50 @@
             </div>
             <p class="pane-desc">방문자에게 보이는 블로그 기본 정보를 관리합니다.</p>
 
-            <div id="title-settings" class="setting">
+            <div id="title-settings" class="setting title-setting">
                 <div>
                     <p class="key" aria-hidden="true">blog.title</p>
                     <h3>블로그 타이틀</h3>
-                    <p class="desc">홈 화면과 브라우저 탭 제목에 표시되는 블로그 이름을 바꿉니다.</p>
+                    <p class="desc">새로운 블로그 제목을 입력하고 저장하세요.</p>
                 </div>
-                <button class="btn btn-primary" type="button">타이틀 수정</button>
+
+                <p class="notice-ok" role="status"
+                th:if="${titleSuccess != null}"
+                th:text="${titleSuccess}">
+                    블로그 제목이 변경되었습니다.
+                </p>
+
+                <p class="alert" id="title-error" role="alert"
+                th:if="${titleError != null}"
+                th:text="${titleError}">
+                    제목을 확인하세요.
+                </p>
+
+                <form class="title-form"
+                    th:action="@{/admin/blog/title}"
+                    method="post">
+
+                    <div class="field">
+                        <label for="blog-title">블로그 제목</label>
+
+                        <span class="input-wrap"
+                            th:classappend="${titleError != null} ? 'is-invalid'">
+
+                            <input class="input"
+                                id="blog-title"
+                                name="title"
+                                type="text"
+                                th:value="${titleInput}"
+                                maxlength="255"
+                                placeholder="블로그 제목을 입력하세요"
+                                required>
+                        </span>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">
+                        제목 저장
+                    </button>
+                </form>
             </div>
         </section>
 
