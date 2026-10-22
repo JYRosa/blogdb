@@ -12,15 +12,15 @@
     </section>
 
     <div class="cmds">
-        <a class="cmd" th:href="@{/blog/latest}">
-            <code aria-hidden="true">$ stackery <b>peek</b></code>
-            <strong>최신 글 조회</strong>
-            <span>스택 맨 위의 기록을 확인합니다.</span>
+        <a class="cmd" th:href="@{/posts}">
+            <code aria-hidden="true">$ stackery <b>list</b></code>
+            <strong>게시판 보기</strong>
+            <span>작성된 게시글을 최신순으로 확인합니다.</span>
         </a>
-        <a class="cmd" th:href="@{/blog(title='새로운 기록')}">
-            <code aria-hidden="true">$ stackery <b>push</b> <s>"새로운 기록"</s></code>
+        <a class="cmd" th:href="@{/admin/posts/new}">
+            <code aria-hidden="true">$ stackery <b>write</b></code>
             <strong>새 글 작성</strong>
-            <span>예시 제목을 스택에 한 겹 쌓습니다.</span>
+            <span>글과 이미지 콘텐츠를 순서대로 추가합니다.</span>
         </a>
     </div>
 
@@ -28,13 +28,30 @@
         <section class="pane" aria-labelledby="recent-title">
             <div class="pane-bar">
                 <h2 id="recent-title"><span class="file" aria-hidden="true">recent.log</span>최근 기록</h2>
-                <a class="link" th:href="@{/blog/latest}">전체 보기</a>
+                <a class="link" th:href="@{/posts}">전체 보기</a>
             </div>
             <div class="code" aria-hidden="true">
                 <p class="ln c-com">// 가장 최근 기록부터 위에서 아래로</p>
-                <p class="ln"><span><span class="kw">stack</span>.<span class="fn">isEmpty</span>()  <span class="c-com">→</span> <span class="num">true</span></span></p>
+                <p class="ln">
+                    <span>
+                        <span class="kw">posts</span>.<span class="fn">isEmpty</span>()
+                        <span class="c-com">→</span>
+                        <span class="num" th:text="${recentPosts.isEmpty()}">true</span>
+                    </span>
+                </p>
             </div>
-            <div class="empty-stack">
+            <div class="home-posts" th:if="${!recentPosts.isEmpty()}">
+                <a th:each="post : ${recentPosts}"
+                   th:href="@{/posts/{id}(id=${post.id})}">
+                    <span class="home-post-id" th:text="|#${post.id}|">#1</span>
+                    <strong th:text="${post.title}">게시글 제목</strong>
+                    <time th:datetime="${#temporals.format(post.createdAt, 'yyyy-MM-dd''T''HH:mm:ss')}"
+                          th:text="${#temporals.format(post.createdAt, 'MM-dd HH:mm')}">
+                        01-01 12:00
+                    </time>
+                </a>
+            </div>
+            <div class="empty-stack" th:if="${recentPosts.isEmpty()}">
                 <span class="bucket" aria-hidden="true">[ ]</span>
                 <div>
                     <p class="t">아직 쌓인 기록이 없습니다.</p>

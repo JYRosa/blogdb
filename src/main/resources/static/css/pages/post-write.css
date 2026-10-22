@@ -1,0 +1,210 @@
+/* 관리자 게시글 작성(GET /admin/posts/new) */
+
+.write-page {
+    display: grid;
+    gap: var(--sp-6);
+    max-width: 980px;
+    padding-block: var(--sp-6) var(--sp-8);
+}
+
+.write-heading {
+    display: grid;
+    gap: var(--sp-2);
+    padding-bottom: var(--sp-5);
+    border-bottom: 1px solid var(--line);
+}
+
+.write-heading h1 {
+    font-size: var(--fs-2xl);
+    line-height: var(--lh-tight);
+}
+
+.write-form {
+    display: grid;
+    gap: var(--sp-5);
+}
+
+.module-editor {
+    display: grid;
+    gap: var(--sp-4);
+    padding: var(--sp-4);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-2);
+}
+
+.module-editor-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--sp-3);
+}
+
+.module-editor-heading h2 {
+    font-size: var(--fs-lg);
+}
+
+.module-add-actions,
+.write-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+}
+
+.module-list {
+    display: grid;
+    gap: var(--sp-3);
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+.module-row {
+    display: grid;
+    gap: var(--sp-3);
+    min-width: 0;
+    margin: 0;
+    padding: var(--sp-4);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+}
+
+.module-row legend {
+    padding-inline: 6px;
+    color: var(--accent);
+    font: 600 var(--fs-xs) var(--font-mono);
+}
+
+.select,
+.textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+    background: var(--panel);
+    color: var(--ink);
+    font: var(--fs-sm) var(--font-mono);
+}
+
+.image-drop-zone {
+    display: grid;
+    gap: var(--sp-2);
+    justify-items: center;
+    min-height: 170px;
+    padding: var(--sp-4);
+    border: 2px dashed var(--line);
+    border-radius: var(--r-2);
+    background: var(--panel);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .15s, background-color .15s;
+}
+
+.image-drop-zone:hover,
+.image-drop-zone.is-dragging {
+    border-color: var(--accent);
+    background: var(--sel);
+}
+
+.image-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.drop-title {
+    align-self: end;
+    font-weight: 700;
+}
+
+.drop-help,
+.file-name {
+    color: var(--muted);
+    font: var(--fs-xs) var(--font-mono);
+}
+
+.file-name {
+    color: var(--fn);
+    overflow-wrap: anywhere;
+}
+
+.image-preview {
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    max-height: 280px;
+    object-fit: contain;
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+}
+
+.image-preview.is-visible {
+    display: block;
+}
+
+.select {
+    min-height: 44px;
+    padding: 0 12px;
+}
+
+.textarea {
+    min-height: 84px;
+    padding: 12px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.select:hover,
+.textarea:hover {
+    border-color: var(--muted);
+}
+
+.select:focus,
+.textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--sel);
+    outline: 0;
+}
+
+.module-remove {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px dashed currentColor;
+    background: transparent;
+    color: var(--danger);
+    font: var(--fs-xs) var(--font-mono);
+    cursor: pointer;
+}
+
+.module-remove:disabled {
+    color: var(--muted);
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+.module-help {
+    color: var(--muted);
+    font-size: var(--fs-sm);
+}
+
+.module-help code {
+    color: var(--str);
+}
+
+@media (min-width: 680px) {
+    .module-row {
+        grid-template-columns: 190px minmax(0, 1fr) auto;
+        align-items: start;
+    }
+
+    .module-remove {
+        align-self: center;
+        margin-top: 25px;
+    }
+}

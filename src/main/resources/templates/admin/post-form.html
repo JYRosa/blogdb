@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('새 글 작성', 'post-write')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="wrap write-page">
+    <header class="write-heading">
+        <p class="prompt" aria-hidden="true">$ stackery write --content-module</p>
+        <h1>새 글 작성</h1>
+        <p class="lede">
+            본문을 TEXT와 IMAGE 모듈로 나누어 입력합니다.
+            화면에는 아래에 놓인 순서대로 표시됩니다.
+        </p>
+    </header>
+
+    <form class="write-form"
+          th:action="@{/admin/posts}"
+          method="post"
+          enctype="multipart/form-data">
+        <p class="alert" role="alert"
+           th:if="${postError != null}"
+           th:text="${postError}">입력 내용을 확인하세요.</p>
+
+        <div class="field">
+            <label for="post-title">
+                게시글 제목 <span class="mono">title</span>
+            </label>
+            <span class="input-wrap">
+                <input class="input"
+                       id="post-title"
+                       name="title"
+                       type="text"
+                       maxlength="200"
+                       th:value="${titleInput}"
+                       placeholder="게시글 제목을 입력하세요"
+                       required>
+            </span>
+        </div>
+
+        <section class="module-editor" aria-labelledby="module-title">
+            <div class="module-editor-heading">
+                <div>
+                    <p class="prompt">post.contents[]</p>
+                    <h2 id="module-title">본문 콘텐츠</h2>
+                </div>
+                <div class="module-add-actions">
+                    <button class="btn btn-ghost" type="button" data-add-module="TEXT">+ 글</button>
+                    <button class="btn btn-ghost" type="button" data-add-module="IMAGE">+ 이미지</button>
+                </div>
+            </div>
+
+            <div id="content-modules" class="module-list">
+                <fieldset class="module-row"
+                          th:each="row, status : ${contentRows}"
+                          data-content-module>
+                    <legend th:text="|콘텐츠 ${status.count}|">콘텐츠 1</legend>
+
+                    <div class="field module-type-field">
+                        <label th:for="|content-type-${status.index}|">종류</label>
+                        <select class="select"
+                                th:id="|content-type-${status.index}|"
+                                name="contentTypes"
+                                data-module-type>
+                            <option value="TEXT" th:selected="${row.type == 'TEXT'}">TEXT · 글</option>
+                            <option value="IMAGE" th:selected="${row.type == 'IMAGE'}">IMAGE · 이미지 위치</option>
+                        </select>
+                    </div>
+
+                    <div class="field module-value-field text-content-field"
+                         th:classappend="${row.type == 'IMAGE'} ? ' is-hidden'"
+                         data-text-field>
+                        <label th:for="|content-value-${status.index}|" data-module-label>내용</label>
+                        <textarea class="textarea"
+                                  th:id="|content-value-${status.index}|"
+                                  name="contentValues"
+                                  rows="6"
+                                  th:text="${row.value}"
+                                  data-module-value
+                                  required></textarea>
+                    </div>
+
+                    <div class="field image-content-field"
+                         th:classappend="${row.type == 'TEXT'} ? ' is-hidden'"
+                         data-image-field>
+                        <label th:for="|content-file-${status.index}|">이미지 파일</label>
+                        <label class="image-drop-zone"
+                               th:for="|content-file-${status.index}|"
+                               data-drop-zone>
+                            <input class="image-file-input"
+                                   th:id="|content-file-${status.index}|"
+                                   name="contentFiles"
+                                   type="file"
+                                   accept="image/jpeg,image/png,image/gif,image/webp"
+                                   data-image-file>
+                            <span class="drop-title">이미지를 여기에 놓거나 클릭해서 선택</span>
+                            <span class="drop-help">JPG, PNG, GIF, WEBP · 최대 10MB</span>
+                            <span class="file-name" data-file-name>선택된 파일 없음</span>
+                            <img class="image-preview" data-image-preview alt="선택한 이미지 미리보기">
+                        </label>
+                    </div>
+
+                    <button class="module-remove" type="button" data-remove-module>콘텐츠 삭제</button>
+                </fieldset>
+            </div>
+
+            <p class="module-help">
+                이미지 파일은 서버의 <code>uploads/images</code> 폴더에 저장되고,
+                DB에는 생성된 이미지 경로만 저장됩니다.
+            </p>
+        </section>
+
+        <div class="write-actions">
+            <button class="btn btn-primary" type="submit">게시글 저장</button>
+            <a class="btn btn-ghost" th:href="@{/posts}">취소</a>
+        </div>
+    </form>
+
+    <template id="content-module-template">
+        <fieldset class="module-row" data-content-module>
+            <legend>콘텐츠</legend>
+
+            <div class="field module-type-field">
+                <label>종류</label>
+                <select class="select" name="contentTypes" data-module-type>
+                    <option value="TEXT">TEXT · 글</option>
+                    <option value="IMAGE">IMAGE · 이미지 위치</option>
+                </select>
+            </div>
+
+            <div class="field module-value-field text-content-field" data-text-field>
+                <label data-module-label>내용</label>
+                <textarea class="textarea"
+                          name="contentValues"
+                          rows="6"
+                          data-module-value
+                          required></textarea>
+            </div>
+
+            <div class="field image-content-field is-hidden" data-image-field>
+                <label>이미지 파일</label>
+                <label class="image-drop-zone" data-drop-zone>
+                    <input class="image-file-input"
+                           name="contentFiles"
+                           type="file"
+                           accept="image/jpeg,image/png,image/gif,image/webp"
+                           data-image-file>
+                    <span class="drop-title">이미지를 여기에 놓거나 클릭해서 선택</span>
+                    <span class="drop-help">JPG, PNG, GIF, WEBP · 최대 10MB</span>
+                    <span class="file-name" data-file-name>선택된 파일 없음</span>
+                    <img class="image-preview" data-image-preview alt="선택한 이미지 미리보기">
+                </label>
+            </div>
+
+            <button class="module-remove" type="button" data-remove-module>콘텐츠 삭제</button>
+        </fieldset>
+    </template>
+</main>
+
+<script th:src="@{/js/post-form.js}" defer></script>
+</body>
+</html>

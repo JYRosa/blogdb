@@ -169,6 +169,43 @@
     font-size: var(--fs-sm);
 }
 
+.home-posts {
+    display: grid;
+    padding: 4px 14px 14px;
+}
+
+.home-posts a {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.home-posts a:last-child {
+    border-bottom: 0;
+}
+
+.home-posts a:hover strong {
+    color: var(--accent);
+}
+
+.home-post-id,
+.home-posts time {
+    color: var(--muted);
+    font: var(--fs-xs) var(--font-mono);
+}
+
+.home-posts strong {
+    overflow: hidden;
+    font-size: var(--fs-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 /* ---------- Responsive ---------- */
 @media (min-width: 460px) {
     .cmds {

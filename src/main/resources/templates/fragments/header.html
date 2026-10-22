@@ -12,7 +12,7 @@
             <span>stackery</span><span class="cursor" aria-hidden="true"></span>
         </a>
         <nav class="nav-desk" aria-label="주요 메뉴">
-            <a th:href="@{/blog/latest}"><span class="p" aria-hidden="true">./</span>최신 글</a>
+            <a th:href="@{/posts}"><span class="p" aria-hidden="true">./</span>게시판</a>
             <a th:href="@{/admin}"><span class="p" aria-hidden="true">./</span>관리 화면</a>
             <a class="nav-login"
                 th:if="${session.loginAdmin == null}"
@@ -34,7 +34,7 @@
         <details class="nav-mob">
             <summary><span class="p" aria-hidden="true">$</span> 메뉴</summary>
             <nav aria-label="주요 메뉴">
-                <a th:href="@{/blog/latest}"><span class="p" aria-hidden="true">./</span>최신 글</a>
+                <a th:href="@{/posts}"><span class="p" aria-hidden="true">./</span>게시판</a>
                 <a th:href="@{/admin}"><span class="p" aria-hidden="true">./</span>관리 화면</a>
                 <a class="nav-login"
                 th:if="${session.loginAdmin == null}"

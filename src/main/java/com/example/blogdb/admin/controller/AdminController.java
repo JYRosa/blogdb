@@ -19,6 +19,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import com.example.blogdb.admin.dto.AdminLoginInfo;
 import java.util.Optional;
 import com.example.blogdb.blog.service.BlogService;
+import com.example.blogdb.post.service.PostService;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
@@ -28,6 +29,7 @@ public class AdminController {
 
     private final AdminService adminService;
     private final BlogService blogService;
+    private final PostService postService;
 
     @GetMapping
     public String dashboard(Model model) {
@@ -45,6 +47,7 @@ public class AdminController {
         }
 
         model.addAttribute("adminCount", adminService.countAdmins());
+        model.addAttribute("postCount", postService.countPosts());
 
         return "admin/dashboard";
     }

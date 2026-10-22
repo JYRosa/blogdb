@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('게시판', 'posts')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="wrap posts-page">
+    <header class="posts-heading">
+        <div>
+            <p class="prompt" aria-hidden="true">$ stackery posts --order newest</p>
+            <h1>게시판</h1>
+            <p class="lede">글과 이미지 콘텐츠를 순서대로 쌓아 만든 게시글입니다.</p>
+        </div>
+        <a class="btn btn-primary" th:href="@{/admin/posts/new}">새 글 작성</a>
+    </header>
+
+    <section class="post-list" aria-label="게시글 목록" th:if="${!posts.isEmpty()}">
+        <article class="post-card" th:each="post : ${posts}">
+            <p class="post-number" th:text="|post #${post.id}|">post #1</p>
+            <h2>
+                <a th:href="@{/posts/{id}(id=${post.id})}"
+                   th:text="${post.title}">게시글 제목</a>
+            </h2>
+            <time th:datetime="${#temporals.format(post.createdAt, 'yyyy-MM-dd''T''HH:mm:ss')}"
+                  th:text="${#temporals.format(post.createdAt, 'yyyy-MM-dd HH:mm')}">
+                2026-01-01 12:00
+            </time>
+            <a class="post-open" th:href="@{/posts/{id}(id=${post.id})}">내용 보기</a>
+        </article>
+    </section>
+
+    <section class="empty-board" th:if="${posts.isEmpty()}">
+        <p class="prompt" aria-hidden="true">posts.size() = 0</p>
+        <h2>아직 작성된 게시글이 없습니다</h2>
+        <p>관리자로 로그인한 뒤 첫 게시글을 작성해 보세요.</p>
+        <a class="btn btn-primary" th:href="@{/admin/posts/new}">첫 글 작성</a>
+    </section>
+</main>
+</body>
+</html>

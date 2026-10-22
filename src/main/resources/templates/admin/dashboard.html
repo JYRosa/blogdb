@@ -32,6 +32,20 @@
                         </li>
                     </ul>
                 </li>
+
+                <li>
+                    <a th:href="@{/admin/posts/new}">
+                        <span class="p" aria-hidden="true">+</span>
+                        새 글 작성
+                    </a>
+                </li>
+
+                <li>
+                    <a th:href="@{/posts}">
+                        <span class="p" aria-hidden="true">≡</span>
+                        게시판 보기
+                    </a>
+                </li>
             </ul>
         </nav>
 
@@ -99,6 +113,13 @@
                         <span th:text="|${adminCount}명|">0명</span>
                     </dd>
                 </div>
+
+                <div class="sum">
+                    <dt>게시글 수</dt>
+                    <dd>
+                        <span th:text="|${postCount}개|">0개</span>
+                    </dd>
+                </div>
             </dl>
         </section>
 
@@ -157,7 +178,7 @@
 
         <section class="notice" aria-labelledby="notice-title">
             <h2 id="notice-title">안내</h2>
-            <p>추가 관리 기능은 하나씩 순서대로 붙여 나갈 예정입니다.</p>
+            <p>새 글 작성에서 TEXT와 IMAGE 콘텐츠를 원하는 순서대로 추가할 수 있습니다.</p>
         </section>
     </main>
 </div>

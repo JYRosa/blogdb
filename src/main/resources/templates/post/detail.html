@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${post.title}, 'posts')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="wrap post-detail-page">
+    <p class="notice-ok" role="status"
+       th:if="${postSuccess != null}"
+       th:text="${postSuccess}">게시글을 저장했습니다.</p>
+
+    <article class="post-detail">
+        <header class="post-detail-heading">
+            <p class="prompt" th:text="|post #${post.id}|">post #1</p>
+            <h1 th:text="${post.title}">게시글 제목</h1>
+            <time th:datetime="${#temporals.format(post.createdAt, 'yyyy-MM-dd''T''HH:mm:ss')}"
+                  th:text="${#temporals.format(post.createdAt, 'yyyy년 M월 d일 HH:mm')}">
+                2026년 1월 1일 12:00
+            </time>
+        </header>
+
+        <div class="content-modules">
+            <th:block th:each="module : ${post.contents}">
+                <section class="content-module text-module"
+                         th:if="${module.type.name() == 'TEXT'}">
+                    <p th:text="${module.text}">글 콘텐츠</p>
+                </section>
+
+                <figure class="content-module image-module"
+                        th:if="${module.type.name() == 'IMAGE'}">
+                    <img th:src="${module.location}" alt="게시글 이미지">
+                    <figcaption th:text="${module.location}">/uploads/image.jpg</figcaption>
+                </figure>
+            </th:block>
+        </div>
+    </article>
+
+    <div class="actions">
+        <a class="btn btn-primary" th:href="@{/posts}">게시판으로</a>
+        <a class="btn btn-ghost" th:href="@{/admin/posts/new}">새 글 작성</a>
+    </div>
+</main>
+</body>
+</html>

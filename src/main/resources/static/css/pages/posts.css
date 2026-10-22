@@ -1,0 +1,156 @@
+/* 게시판 목록(GET /posts)과 상세(GET /posts/{id}) */
+
+.posts-page,
+.post-detail-page {
+    display: grid;
+    gap: var(--sp-6);
+    padding-block: var(--sp-6) var(--sp-8);
+}
+
+.posts-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding-bottom: var(--sp-5);
+    border-bottom: 1px solid var(--line);
+}
+
+.posts-heading > div,
+.post-detail-heading {
+    display: grid;
+    gap: var(--sp-2);
+}
+
+.posts-heading h1,
+.post-detail-heading h1 {
+    font-size: var(--fs-2xl);
+    line-height: var(--lh-tight);
+}
+
+.post-list {
+    display: grid;
+    gap: 12px;
+}
+
+.post-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px var(--sp-4);
+    padding: var(--sp-4);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-2);
+    transition: border-color .15s, background-color .15s;
+}
+
+.post-card:hover {
+    background: var(--panel-2);
+    border-color: var(--accent);
+}
+
+.post-number,
+.post-card time,
+.post-open,
+.post-detail-heading time {
+    color: var(--muted);
+    font: var(--fs-xs) var(--font-mono);
+}
+
+.post-card h2 {
+    grid-column: 1 / -1;
+    font-size: var(--fs-lg);
+    overflow-wrap: anywhere;
+}
+
+.post-card h2 a,
+.post-open {
+    text-decoration: none;
+}
+
+.post-card h2 a:hover,
+.post-open:hover {
+    color: var(--accent);
+}
+
+.post-open {
+    color: var(--fn);
+    text-align: right;
+}
+
+.empty-board {
+    display: grid;
+    gap: var(--sp-3);
+    justify-items: start;
+    max-width: 720px;
+    padding: var(--sp-5);
+    border: 1px dashed var(--muted);
+    border-radius: var(--r-2);
+}
+
+.empty-board h2 {
+    font-size: var(--fs-lg);
+}
+
+.empty-board > p:not(.prompt) {
+    color: var(--muted);
+}
+
+.post-detail {
+    display: grid;
+    gap: var(--sp-6);
+    max-width: 860px;
+}
+
+.post-detail-heading {
+    padding-bottom: var(--sp-5);
+    border-bottom: 1px solid var(--line);
+}
+
+.post-detail-heading h1 {
+    overflow-wrap: anywhere;
+}
+
+.content-modules {
+    display: grid;
+    gap: var(--sp-5);
+}
+
+.text-module p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.image-module {
+    display: grid;
+    gap: var(--sp-2);
+    margin: 0;
+}
+
+.image-module img {
+    display: block;
+    width: 100%;
+    max-height: 680px;
+    object-fit: contain;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-2);
+}
+
+.image-module figcaption {
+    color: var(--muted);
+    font: var(--fs-xs) var(--font-mono);
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 600px) {
+    .post-card {
+        grid-template-columns: 100px minmax(0, 1fr) 140px 80px;
+        align-items: center;
+    }
+
+    .post-card h2 {
+        grid-column: auto;
+    }
+}
