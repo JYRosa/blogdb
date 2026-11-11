@@ -144,6 +144,72 @@
     overflow-wrap: anywhere;
 }
 
+.post-comments {
+    display: grid;
+    gap: var(--sp-4);
+    max-width: 860px;
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--line);
+}
+
+.post-comments h2 {
+    font-size: var(--fs-lg);
+}
+
+.comment-form,
+.comment-list {
+    display: grid;
+    gap: var(--sp-3);
+}
+
+.comment-form textarea {
+    width: 100%;
+    padding: var(--sp-3);
+    resize: vertical;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--r-1);
+    font: inherit;
+}
+
+.comment-form .btn {
+    justify-self: start;
+    min-height: 44px;
+}
+
+.comment-list {
+    padding: 0;
+    list-style: none;
+}
+
+.comment-list li {
+    display: grid;
+    gap: var(--sp-2);
+    padding: var(--sp-4);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-2);
+    overflow-wrap: anywhere;
+}
+
+.comment-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-2);
+}
+
+.comment-meta time,
+.comment-empty {
+    color: var(--muted);
+    font-size: var(--fs-sm);
+}
+
+.comment-list p {
+    white-space: pre-wrap;
+}
+
 @media (min-width: 600px) {
     .post-card {
         grid-template-columns: 100px minmax(0, 1fr) 140px 80px;

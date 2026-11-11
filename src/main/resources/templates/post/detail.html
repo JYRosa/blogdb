@@ -35,6 +35,50 @@
         </div>
     </article>
 
+    <section class="post-comments" id="comments" aria-labelledby="comments-title">
+        <h2 id="comments-title">댓글</h2>
+
+        <p class="notice-ok" role="status" th:if="${commentSuccess != null}"
+           th:text="${commentSuccess}">댓글을 저장했습니다.</p>
+
+        <form class="comment-form" method="post" th:action="@{/posts/{id}/comments(id=${post.id})}">
+            <div class="field">
+                <label for="comment-author">작성자</label>
+                <span class="input-wrap">
+                    <input class="input" id="comment-author" name="author" type="text"
+                           required maxlength="40" th:value="${commentAuthor}"
+                           th:aria-describedby="${commentError != null} ? 'comment-error'">
+                </span>
+            </div>
+
+            <div class="field">
+                <label for="comment-content">댓글 내용</label>
+                <textarea id="comment-content" name="content" rows="4"
+                          required maxlength="1000" th:text="${commentContent}"
+                          th:aria-describedby="${commentError != null} ? 'comment-error'"></textarea>
+            </div>
+
+            <p class="alert" id="comment-error" role="alert" th:if="${commentError != null}"
+               th:text="${commentError}">댓글 입력 내용을 확인하세요.</p>
+            <button class="btn btn-primary" type="submit">댓글 작성</button>
+        </form>
+
+        <p class="comment-empty" th:if="${comments.isEmpty()}">아직 댓글이 없습니다.</p>
+
+        <ul class="comment-list" th:unless="${comments.isEmpty()}">
+            <li th:each="comment : ${comments}">
+                <div class="comment-meta">
+                    <strong th:text="${comment.author}">작성자</strong>
+                    <time th:datetime="${#temporals.format(comment.createdAt, 'yyyy-MM-dd''T''HH:mm:ss')}"
+                          th:text="${#temporals.format(comment.createdAt, 'yyyy년 M월 d일 HH:mm')}">
+                        작성 시각
+                    </time>
+                </div>
+                <p th:text="${comment.content}">댓글 내용</p>
+            </li>
+        </ul>
+    </section>
+
     <div class="actions">
         <a class="btn btn-primary" th:href="@{/posts}">게시판으로</a>
         <a class="btn btn-ghost" th:href="@{/admin/posts/new}">새 글 작성</a>
