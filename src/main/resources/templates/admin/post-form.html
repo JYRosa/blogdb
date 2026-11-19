@@ -23,6 +23,14 @@
            th:text="${postError}">입력 내용을 확인하세요.</p>
 
         <div class="field">
+            <label for="board">게시판</label>
+            <select class="select" id="board" name="board">
+                <option value="BLOG" th:selected="${selectedBoard.name() == 'BLOG'}">블로그</option>
+                <option value="NOTICE" th:selected="${selectedBoard.name() == 'NOTICE'}">공지사항</option>
+            </select>
+        </div>
+
+        <div class="field">
             <label for="post-title">
                 게시글 제목 <span class="mono">title</span>
             </label>
@@ -112,7 +120,7 @@
 
         <div class="write-actions">
             <button class="btn btn-primary" type="submit">게시글 저장</button>
-            <a class="btn btn-ghost" th:href="@{/posts}">취소</a>
+            <a class="btn btn-ghost" th:href="@{/posts(board=${selectedBoard.name()})}">취소</a>
         </div>
     </form>
 

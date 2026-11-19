@@ -36,10 +36,16 @@
                 <li>
                     <a th:href="@{/admin/posts/new}">
                         <span class="p" aria-hidden="true">+</span>
-                        새 글 작성
+                        블로그 글 작성
                     </a>
                 </li>
 
+                <li>
+                    <a th:href="@{/admin/posts/new(board='NOTICE')}">
+                        <span class="p" aria-hidden="true">+</span>
+                        공지사항 작성
+                    </a>
+                </li>
                 <li>
                     <a th:href="@{/posts}">
                         <span class="p" aria-hidden="true">≡</span>

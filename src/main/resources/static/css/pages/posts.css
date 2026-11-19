@@ -29,6 +29,23 @@
     line-height: var(--lh-tight);
 }
 
+.board-tabs,
+.post-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+}
+
+.board-tabs a[aria-current="page"] {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.post-pagination {
+    justify-content: center;
+}
+
 .post-list {
     display: grid;
     gap: 12px;

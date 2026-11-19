@@ -1,5 +1,6 @@
 package com.example.blogdb.post.service;
 
+import com.example.blogdb.post.domain.BoardType;
 import com.example.blogdb.post.domain.ContentType;
 import com.example.blogdb.post.domain.Post;
 import com.example.blogdb.post.dto.PostCreateRequest;
@@ -7,6 +8,10 @@ import com.example.blogdb.post.dto.PostDetailResponse;
 import com.example.blogdb.post.dto.PostSummaryResponse;
 import com.example.blogdb.post.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,13 +26,14 @@ import org.springframework.web.multipart.MultipartFile;
 @RequiredArgsConstructor
 public class PostService {
 
+    public static final int POSTS_PER_PAGE = 5;
     private static final int MAX_CONTENT_MODULES = 30;
 
     private final PostRepository postRepository;
     private final ImageStorageService imageStorageService;
 
     @Transactional
-    public Long create(PostCreateRequest request) {
+    public Long create(BoardType boardType, PostCreateRequest request) {
         String title = validateTitle(request.title());
         List<String> types = request.contentTypes();
         List<String> values = request.contentValues();
@@ -62,7 +68,7 @@ public class PostService {
             parsedTypes.add(type);
         }
 
-        Post post = new Post(title);
+        Post post = new Post(title, boardType);
         List<String> storedImageLocations = new ArrayList<>();
 
         try {
@@ -85,10 +91,22 @@ public class PostService {
         }
     }
 
-    public List<PostSummaryResponse> findAll() {
-        return postRepository.findAllByOrderByCreatedAtDesc().stream()
-                .map(PostSummaryResponse::from)
-                .toList();
+    @Transactional
+    public Long createFreePost(String title, String content) {
+        Post post = new Post(validateTitle(title), BoardType.FREE);
+        validateText(content);
+        post.addText(content.strip());
+        return postRepository.save(post).getId();
+    }
+
+    public Page<PostSummaryResponse> findPage(BoardType boardType, int page) {
+        Pageable pageable = PageRequest.of(
+                page, POSTS_PER_PAGE, Sort.by(Sort.Direction.DESC, "createdAt", "id")
+        );
+        Page<Post> posts = boardType == null
+                ? postRepository.findAll(pageable)
+                : postRepository.findByBoardType(boardType, pageable);
+        return posts.map(PostSummaryResponse::from);
     }
 
     public Optional<PostDetailResponse> findById(Long id) {

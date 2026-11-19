@@ -1,14 +1,17 @@
 package com.example.blogdb.post.controller;
 
+import com.example.blogdb.post.domain.BoardType;
 import com.example.blogdb.post.dto.PostCreateRequest;
 import com.example.blogdb.post.service.PostService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -23,7 +26,12 @@ public class AdminPostController {
     private final PostService postService;
 
     @GetMapping("/new")
-    public String writeForm(Model model) {
+    public String writeForm(
+            @RequestParam(name = "board", defaultValue = "BLOG") BoardType boardType,
+            Model model
+    ) {
+        validateBoard(boardType);
+        model.addAttribute("selectedBoard", boardType);
         if (!model.containsAttribute("contentRows")) {
             model.addAttribute(
                     "contentRows",
@@ -36,6 +44,7 @@ public class AdminPostController {
 
     @PostMapping
     public String create(
+            @RequestParam(name = "board", defaultValue = "BLOG") BoardType boardType,
             @RequestParam(defaultValue = "") String title,
             @RequestParam List<String> contentTypes,
             @RequestParam List<String> contentValues,
@@ -43,6 +52,7 @@ public class AdminPostController {
             Model model,
             RedirectAttributes redirectAttributes
     ) {
+        validateBoard(boardType);
         PostCreateRequest request = new PostCreateRequest(
                 title,
                 contentTypes,
@@ -51,7 +61,7 @@ public class AdminPostController {
         );
 
         try {
-            Long postId = postService.create(request);
+            Long postId = postService.create(boardType, request);
             redirectAttributes.addFlashAttribute(
                     "postSuccess",
                     "게시글을 저장했습니다."
@@ -60,8 +70,15 @@ public class AdminPostController {
         } catch (IllegalArgumentException e) {
             model.addAttribute("postError", e.getMessage());
             model.addAttribute("titleInput", request.title());
+            model.addAttribute("selectedBoard", boardType);
             model.addAttribute("contentRows", toRows(request));
             return "admin/post-form";
+        }
+    }
+
+    private void validateBoard(BoardType boardType) {
+        if (boardType == BoardType.FREE) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "자유게시판 글은 자유게시판에서 작성하세요.");
         }
     }
 

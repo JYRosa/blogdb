@@ -16,7 +16,7 @@ public class HomeController {
     public String home(Model model) {
         model.addAttribute(
                 "recentPosts",
-                postService.findAll().stream().limit(5).toList()
+                postService.findPage(null, 0).getContent()
         );
         return "home";
     }

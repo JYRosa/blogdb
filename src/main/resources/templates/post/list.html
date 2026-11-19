@@ -11,12 +11,26 @@
             <h1>게시판</h1>
             <p class="lede">글과 이미지 콘텐츠를 순서대로 쌓아 만든 게시글입니다.</p>
         </div>
-        <a class="btn btn-primary" th:href="@{/admin/posts/new}">새 글 작성</a>
+        <a class="btn btn-primary"
+           th:if="${selectedBoard != null and selectedBoard.name() == 'FREE'}"
+           th:href="@{/posts/free/new}">자유게시판 글 작성</a>
+        <a class="btn btn-primary"
+           th:if="${session.loginAdmin != null and (selectedBoard == null or selectedBoard.name() != 'FREE')}"
+           th:href="@{/admin/posts/new(board=${selectedBoard == null ? 'BLOG' : selectedBoard.name()})}">새 글 작성</a>
     </header>
+
+    <nav class="board-tabs" aria-label="게시판 선택">
+        <a class="btn btn-ghost" th:href="@{/posts}"
+           th:aria-current="${selectedBoard == null} ? 'page'">전체</a>
+        <a class="btn btn-ghost" th:each="board : ${boardTypes}"
+           th:href="@{/posts(board=${board.name()})}"
+           th:aria-current="${selectedBoard == board} ? 'page'"
+           th:text="${board.label}">게시판</a>
+    </nav>
 
     <section class="post-list" aria-label="게시글 목록" th:if="${!posts.isEmpty()}">
         <article class="post-card" th:each="post : ${posts}">
-            <p class="post-number" th:text="|post #${post.id}|">post #1</p>
+            <p class="post-number" th:text="|${post.boardType.label} · #${post.id}|">블로그 · #1</p>
             <h2>
                 <a th:href="@{/posts/{id}(id=${post.id})}"
                    th:text="${post.title}">게시글 제목</a>
@@ -30,11 +44,19 @@
     </section>
 
     <section class="empty-board" th:if="${posts.isEmpty()}">
-        <p class="prompt" aria-hidden="true">posts.size() = 0</p>
         <h2>아직 작성된 게시글이 없습니다</h2>
-        <p>관리자로 로그인한 뒤 첫 게시글을 작성해 보세요.</p>
-        <a class="btn btn-primary" th:href="@{/admin/posts/new}">첫 글 작성</a>
     </section>
+
+    <nav class="post-pagination" aria-label="게시글 페이지 이동" th:if="${postPage.totalPages > 1}"
+         th:with="boardName=${selectedBoard == null ? null : selectedBoard.name()}">
+        <a class="btn btn-ghost" th:if="${postPage.hasPrevious()}"
+           th:href="${boardName == null} ? @{/posts(page=${postPage.number - 1})}
+                    : @{/posts(board=${boardName}, page=${postPage.number - 1})}" rel="prev">이전</a>
+        <span th:text="|${postPage.number + 1} / ${postPage.totalPages}|">1 / 2</span>
+        <a class="btn btn-ghost" th:if="${postPage.hasNext()}"
+           th:href="${boardName == null} ? @{/posts(page=${postPage.number + 1})}
+                    : @{/posts(board=${boardName}, page=${postPage.number + 1})}" rel="next">다음</a>
+    </nav>
 </main>
 </body>
 </html>

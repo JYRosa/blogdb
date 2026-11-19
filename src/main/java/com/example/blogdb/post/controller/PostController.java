@@ -1,10 +1,13 @@
 package com.example.blogdb.post.controller;
 
+import com.example.blogdb.post.domain.BoardType;
 import com.example.blogdb.post.domain.Comment;
 import com.example.blogdb.post.dto.PostDetailResponse;
+import com.example.blogdb.post.dto.PostSummaryResponse;
 import com.example.blogdb.post.service.CommentService;
 import com.example.blogdb.post.service.PostService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -25,9 +28,54 @@ public class PostController {
     private final CommentService commentService;
 
     @GetMapping
-    public String list(Model model) {
-        model.addAttribute("posts", postService.findAll());
+    public String list(
+            @RequestParam(name = "board", required = false) BoardType boardType,
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            Model model,
+            RedirectAttributes redirectAttributes
+    ) {
+        if (page < 0 || page > Integer.MAX_VALUE / PostService.POSTS_PER_PAGE) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "페이지 번호가 올바르지 않습니다.");
+        }
+
+        Page<PostSummaryResponse> posts = postService.findPage(boardType, page);
+        if (page > 0 && posts.isEmpty()) {
+            redirectAttributes.addAttribute("page", Math.max(0, posts.getTotalPages() - 1));
+            if (boardType != null) {
+                redirectAttributes.addAttribute("board", boardType.name());
+            }
+            return "redirect:/posts";
+        }
+
+        model.addAttribute("posts", posts.getContent());
+        model.addAttribute("postPage", posts);
+        model.addAttribute("boardTypes", BoardType.values());
+        model.addAttribute("selectedBoard", boardType);
         return "post/list";
+    }
+
+    @GetMapping("/free/new")
+    public String freeWriteForm() {
+        return "post/free-form";
+    }
+
+    @PostMapping("/free")
+    public String createFreePost(
+            @RequestParam(defaultValue = "") String title,
+            @RequestParam(defaultValue = "") String content,
+            Model model,
+            RedirectAttributes redirectAttributes
+    ) {
+        try {
+            Long postId = postService.createFreePost(title, content);
+            redirectAttributes.addFlashAttribute("postSuccess", "게시글을 저장했습니다.");
+            return "redirect:/posts/" + postId;
+        } catch (IllegalArgumentException e) {
+            model.addAttribute("postError", e.getMessage());
+            model.addAttribute("titleInput", title);
+            model.addAttribute("contentInput", content);
+            return "post/free-form";
+        }
     }
 
     @GetMapping("/{id}")

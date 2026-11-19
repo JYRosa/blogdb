@@ -11,7 +11,7 @@
 
     <article class="post-detail">
         <header class="post-detail-heading">
-            <p class="prompt" th:text="|post #${post.id}|">post #1</p>
+            <p class="prompt" th:text="|${post.boardType.label} · #${post.id}|">블로그 · #1</p>
             <h1 th:text="${post.title}">게시글 제목</h1>
             <time th:datetime="${#temporals.format(post.createdAt, 'yyyy-MM-dd''T''HH:mm:ss')}"
                   th:text="${#temporals.format(post.createdAt, 'yyyy년 M월 d일 HH:mm')}">
@@ -80,8 +80,7 @@
     </section>
 
     <div class="actions">
-        <a class="btn btn-primary" th:href="@{/posts}">게시판으로</a>
-        <a class="btn btn-ghost" th:href="@{/admin/posts/new}">새 글 작성</a>
+        <a class="btn btn-primary" th:href="@{/posts(board=${post.boardType.name()})}">게시판으로</a>
     </div>
 </main>
 </body>

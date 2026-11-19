@@ -3,6 +3,8 @@ package com.example.blogdb.post.domain;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -12,6 +14,7 @@ import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.ColumnDefault;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -33,6 +36,11 @@ public class Post {
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "board_type", nullable = false, length = 16)
+    @ColumnDefault("'BLOG'")
+    private BoardType boardType;
+
     @OneToMany(
             mappedBy = "post",
             cascade = CascadeType.ALL,
@@ -42,7 +50,12 @@ public class Post {
     private List<ContentModule> contents = new ArrayList<>();
 
     public Post(String title) {
+        this(title, BoardType.BLOG);
+    }
+
+    public Post(String title, BoardType boardType) {
         this.title = title;
+        this.boardType = boardType;
         this.createdAt = LocalDateTime.now();
     }
 
